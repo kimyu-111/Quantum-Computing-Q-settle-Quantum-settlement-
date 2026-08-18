@@ -1,0 +1,107 @@
+{
+  "csv": "합성데이터_은행거래_202606.csv",
+  "window": "10:00-13:00",
+  "weights": [
+    1.0,
+    0.0,
+    0.5
+  ],
+  "max_levels": 4,
+  "alpha": 0.45,
+  "n_qubits": 18,
+  "banks": [
+    "Bank_001",
+    "Bank_002",
+    "Bank_004",
+    "Bank_007",
+    "Bank_088",
+    "Bank_127"
+  ],
+  "payments": [
+    [
+      "Bank_004",
+      "Bank_007",
+      1,
+      3.0
+    ],
+    [
+      "Bank_002",
+      "Bank_001",
+      1,
+      1.0
+    ],
+    [
+      "Bank_002",
+      "Bank_088",
+      1,
+      1.0
+    ],
+    [
+      "Bank_004",
+      "Bank_127",
+      1,
+      1.0
+    ],
+    [
+      "Bank_002",
+      "Bank_004",
+      1,
+      3.0
+    ],
+    [
+      "Bank_007",
+      "Bank_004",
+      1,
+      3.0
+    ],
+    [
+      "Bank_001",
+      "Bank_002",
+      4,
+      1.0
+    ],
+    [
+      "Bank_127",
+      "Bank_001",
+      1,
+      1.0
+    ]
+  ],
+  "balances": {
+    "Bank_001": 2,
+    "Bank_002": 0,
+    "Bank_004": 0,
+    "Bank_007": 0,
+    "Bank_088": 0,
+    "Bank_127": 0
+  },
+  "meta": {
+    "mode": "shock_csv",
+    "alpha": 0.45,
+    "max_levels": 4,
+    "backlog": [
+      0,
+      4,
+      5
+    ],
+    "backlog_weight": 3.0
+  },
+  "audit": {
+    "e_best": -11.0,
+    "k_opt": 8,
+    "single": 0,
+    "n_feasible": 6,
+    "violation": 0.0,
+    "best_x": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "note": "qs_core.slack_layout 패치 적용 상태에서 생성됨"
+}

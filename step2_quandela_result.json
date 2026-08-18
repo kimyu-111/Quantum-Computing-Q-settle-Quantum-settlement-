@@ -1,0 +1,88 @@
+{
+  "mode": "local",
+  "n_modes": 6,
+  "n_photons": 3,
+  "elapsed_sec": 0.005,
+  "top_states": [
+    [
+      "|1,0,1,1,0,0>",
+      66
+    ],
+    [
+      "|2,1,0,0,0,0>",
+      57
+    ],
+    [
+      "|1,0,2,0,0,0>",
+      50
+    ],
+    [
+      "|2,0,0,0,0,1>",
+      25
+    ],
+    [
+      "|3,0,0,0,0,0>",
+      24
+    ]
+  ],
+  "mpi_table": [
+    {
+      "n_payments": 8,
+      "modes_needed": 8,
+      "fits_belenos": true,
+      "classical_search_space": 256
+    },
+    {
+      "n_payments": 12,
+      "modes_needed": 12,
+      "fits_belenos": true,
+      "classical_search_space": 4096
+    },
+    {
+      "n_payments": 16,
+      "modes_needed": 16,
+      "fits_belenos": true,
+      "classical_search_space": 65536
+    },
+    {
+      "n_payments": 20,
+      "modes_needed": 20,
+      "fits_belenos": true,
+      "classical_search_space": 1048576
+    },
+    {
+      "n_payments": 24,
+      "modes_needed": 24,
+      "fits_belenos": true,
+      "classical_search_space": 16777216
+    },
+    {
+      "n_payments": 28,
+      "modes_needed": 28,
+      "fits_belenos": false,
+      "classical_search_space": 268435456
+    }
+  ],
+  "classical_timing": [
+    {
+      "n": 8,
+      "seconds": 0.002,
+      "energy": -52.900000000000006
+    },
+    {
+      "n": 12,
+      "seconds": 0.026,
+      "energy": -75.5
+    },
+    {
+      "n": 16,
+      "seconds": 0.4152,
+      "energy": -83.0
+    },
+    {
+      "n": 20,
+      "seconds": 7.0232,
+      "energy": -125.80000000000001
+    }
+  ]
+}

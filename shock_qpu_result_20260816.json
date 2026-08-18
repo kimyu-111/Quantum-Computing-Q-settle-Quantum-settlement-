@@ -1,0 +1,31 @@
+{
+  "target": "qpu",
+  "device": "FRESNEL_CAN1",
+  "stages": [
+    {
+      "stage": "SHOCK",
+      "expect": "ACCEPT",
+      "budget": 150,
+      "instance": {
+        "n_qubits": 18,
+        "n_payments": 8,
+        "n_banks": 6,
+        "seed": "shock18",
+        "concentration": NaN,
+        "source": "shock_qubo.npz"
+      },
+      "status": "SUBMITTED",
+      "batch": "feb6977e-10dc-4a3f-b889-cc07d70f37e8",
+      "shots_used": 150,
+      "matches_expectation": true
+    }
+  ],
+  "weights": [
+    1.0,
+    0.3,
+    0.0
+  ],
+  "planned_shots": 150,
+  "shots_used": 150,
+  "shots_remaining": 350
+}

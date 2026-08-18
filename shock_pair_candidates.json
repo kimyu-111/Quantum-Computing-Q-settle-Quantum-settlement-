@@ -1,0 +1,542 @@
+[
+ {
+  "n_qubits": 10,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 9,
+  "viol": 0.0,
+  "best_x": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 8,
+  "alpha": 0.45,
+  "friendliness": 0.4073030988724824,
+  "detail": {
+   "n_couplings": 21,
+   "rel_error_median": 0.4073,
+   "rel_error_mean": 0.5431,
+   "frac_within_10pct": 0.0476,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 9,
+  "viol": 0.0,
+  "best_x": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 8,
+  "alpha": 0.35,
+  "friendliness": 0.4073030988724824,
+  "detail": {
+   "n_couplings": 16,
+   "rel_error_median": 0.4073,
+   "rel_error_mean": 0.5347,
+   "frac_within_10pct": 0.0625,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 9,
+  "viol": 0.0,
+  "best_x": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 8,
+  "alpha": 0.25,
+  "friendliness": 0.7036515494362412,
+  "detail": {
+   "n_couplings": 16,
+   "rel_error_median": 0.7037,
+   "rel_error_mean": 0.5277,
+   "frac_within_10pct": 0.25,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 9,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "10:00-13:00",
+  "topn": 4,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.35,
+  "friendliness": 0.7036515494362412,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.7037,
+   "rel_error_mean": 0.75,
+   "frac_within_10pct": 0.05,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -4.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 6,
+  "viol": 0.0,
+  "best_x": [
+   0,
+   1,
+   1,
+   1,
+   0
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.15,
+  "friendliness": 0.7777386620771809,
+  "detail": {
+   "n_couplings": 33,
+   "rel_error_median": 0.7777,
+   "rel_error_mean": 0.7037,
+   "frac_within_10pct": 0.0909,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -1.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 4,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "13:00-16:00",
+  "topn": 6,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.35,
+  "friendliness": 0.7777386620771809,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.7777,
+   "rel_error_mean": 0.687,
+   "frac_within_10pct": 0.15,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -1.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 4,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "13:00-16:00",
+  "topn": 6,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.25,
+  "friendliness": 0.7777386620771809,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.7777,
+   "rel_error_mean": 0.687,
+   "frac_within_10pct": 0.15,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -1.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 4,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "13:00-16:00",
+  "topn": 6,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.15,
+  "friendliness": 0.7777386620771809,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.7777,
+   "rel_error_mean": 0.687,
+   "frac_within_10pct": 0.15,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -1.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 4,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.25,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.7518,
+   "frac_within_10pct": 0.1,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -1.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 4,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.15,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.7518,
+   "frac_within_10pct": 0.1,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 9,
+  "viol": 0.0,
+  "best_x": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.45,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 16,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.6389,
+   "frac_within_10pct": 0.25,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 9,
+  "viol": 0.0,
+  "best_x": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "09:00-12:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.35,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 16,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.6389,
+   "frac_within_10pct": 0.25,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 7,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "10:00-13:00",
+  "topn": 4,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.25,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.6426,
+   "frac_within_10pct": 0.25,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 9,
+  "e_best": -2.5,
+  "k_opt": 4,
+  "single": 2,
+  "n_feasible": 7,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "10:00-13:00",
+  "topn": 4,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.15,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 20,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.6426,
+   "frac_within_10pct": 0.25,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ },
+ {
+  "n_qubits": 10,
+  "e_best": -1.0,
+  "k_opt": 3,
+  "single": 1,
+  "n_feasible": 4,
+  "viol": 0.0,
+  "best_x": [
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "passed": true,
+  "level": 70,
+  "win": "10:00-13:00",
+  "topn": 5,
+  "npay": 5,
+  "ml": 4,
+  "alpha": 0.15,
+  "friendliness": 0.8518257747181206,
+  "detail": {
+   "n_couplings": 23,
+   "rel_error_median": 0.8518,
+   "rel_error_mean": 0.7278,
+   "frac_within_10pct": 0.1304,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  }
+ }
+]

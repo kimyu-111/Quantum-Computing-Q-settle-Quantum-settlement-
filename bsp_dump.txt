@@ -1,0 +1,251 @@
+def build_stage_problem(stage, device, max_qubits):
+    """
+    각 단계가 요구하는 QUBO 를 만든다.
+    반환: (Q, const, info, note) — Q 는 step 규약
+    """
+    if stage in ("B1", "B2"):
+        rows = scan_friendliness(device, max_qubits)
+        if not rows:
+            return None, None, None, "친화도 스캔 결과 없음"
+        pick = rows[0] if stage == "B1" else rows[-1]
+        d = pick["detail"]
+        note = (f"친화도 {pick['score']:.3f} "
+                f"(결합 {d['n_couplings']}개 중 격자 실현값 10% 이내 "
+                f"{d['frac_within_10pct']*100:.0f}%) "
+                f"— {'가장 친화적' if stage=='B1' else '가장 비친화적'}")
+        return pick["Q"], pick["const"], pick["info"], note
+
+    if stage in ("A", "B"):
+        # 같은 문제를 변환 전(A) / 후(B) 로 낸다
+        for nb in (3, 4, 5, 6):
+            for cf in (0.25, 0.5, 0.75, 1.0):
+                for sd in range(10):
+                    Q, const, info, inst = B.make_instance(
+                        n_banks=nb, seed=sd, core_frac=cf, weights=WEIGHTS)
+                    if not (5 <= info["n_qubits"] <= max_qubits):
+                        continue
+                    _, gA = E.place(Q, min_dist=device.min_atom_distance)
+                    if gA.get("impossible_pairs", 0) == 0:
+                        continue                    # 변환 전에 이미 통과 = A 시연 불가
+                    Q2, flips, resid, const2, meta = B.gauge_transform(Q, const)
+                    X2, g2 = E.place(Q2, min_dist=device.min_atom_distance)
+                    if X2 is None or g2["coupling_density"] < 0.05:
+                        continue                    # 변환 후에도 막히면 B 시연 불가
+                    if g2["max_radius"] > device.max_radial_distance:
+                        continue
+                    if stage == "A":
+                        return Q, const, info, "게이지 변환 전"
+                    return Q2, const2, info, f"게이지 변환 후 (뒤집은 변수 {int(flips.sum())}개)"
+        return None, None, None, "조건에 맞는 인스턴스를 못 찾음"
+
+    if stage in ("C", "D"):
+        cf = 1.0 if stage == "C" else 0.25          # 고집중 / 저집중
+        for nb in (4, 5, 6):
+            for sd in range(12):
+                q, c0, i0, _ = B.make_instance(n_banks=nb, seed=sd,
+                                               core_frac=cf, weights=WEIGHTS)
+                if not (5 <= i0["n_qubits"] <= max_qubits):
+                    continue
+                q2, f2, r2, c2, m2 = B.gauge_transform(q, c0)
+                if stage == "D" and not m2["all_removed"]:
+                    continue                        # D 는 기하 항만 보려는 것
+                return q2, c2, i0, f"집중도 {i0['concentration']:.2f}"
+        return None, None, None, "조건에 맞는 인스턴스를 못 찾음"
+
+    if stage == "L":
+        # 제약 1·2 는 통과하는데 격자에서만 막히는 사례를 찾는다.
+        # 채움 한도(max_layout_filling)를 넘거나 구멍 수를 넘는 경우가 대표적이다.
+        for nb in (5, 6, 7):
+            for cf in (0.75, 1.0):
+                for sd in range(14):
+                    q, c0, i0, _ = B.make_instance(n_banks=nb, seed=sd,
+                                                   core_frac=cf, weights=WEIGHTS)
+                    if i0["n_qubits"] < 10:
+                        continue
+                    q2, f2, r2, c2, m2 = B.gauge_transform(q, c0)
+                    if not m2["all_removed"]:
+                        continue
+                    X, g = E.place(q2, min_dist=device.min_atom_distance)
+                    if X is None or g["max_radius"] > device.max_radial_distance:
+                        continue
+                    picked, err = L.get_layout(device, i0["n_qubits"])
+                    if picked is None:
+                        continue
+                    lay = picked[1]
+                    fill = i0["n_qubits"] / lay.number_of_traps
+                    if fill > getattr(device, "max_layout_filling", 1.0):
+                        return q2, c2, i0, f"채움 {fill:.2f} > 한도"
+        return None, None, None, "격자에서만 막히는 사례를 못 찾음 (이 크기에서는 미발동)"
+
+    if stage in ("E1", "E2"):
+        if "E" in _PAIR_CACHE:
+            return _PAIR_CACHE["E"]
+        r = build_stage_problem("E", device, max_qubits)
+        _PAIR_CACHE["E"] = r
+        return r
+
+    if stage == "E":
+        # 실행 가능하면서 가장 큰 것 — 분포를 제대로 보려면 크기가 필요하다
+        best = None
+        for nb in (4, 5, 6):
+            for cf in (0.25, 0.5, 0.75):
+                for sd in range(12):
+                    q, c0, i0, _ = B.make_instance(n_banks=nb, seed=sd,
+                                                   core_frac=cf, weights=WEIGHTS)
+                    if not (5 <= i0["n_qubits"] <= max_qubits):
+                        continue
+                    q2, f2, r2, c2, m2 = B.gauge_transform(q, c0)
+                    if not m2["all_removed"]:
+                        continue
+                    X, g = E.place(q2, min_dist=device.min_atom_distance)
+                    if X is None or g["coupling_density"] < 0.05:
+                        continue
+                    if g["max_radius"] > device.max_radial_distance:
+                        continue
+                    if best is None or i0["n_qubits"] > best[2]["n_qubits"]:
+                        best = (q2, c2, i0, "최적 크기")
+        if best:
+            return best
+        return None, None, None, "조건에 맞는 인스턴스를 못 찾음"
+
+    return None, None, None, f"알 수 없는 단계 {stage}"
+
+
+#===== build_sequence =====
+def build_sequence(Q, device, place="good", sweeps=8):
+    """
+    QUBO -> 원자 배치 -> 격자 스냅 -> 펄스 시퀀스.
+
+    ★ 격자 스냅 단계는 2026-08-14 리허설에서 추가됐다.
+      Fresnel 은 requires_layout=True 라 임의 좌표를 받지 않는다.
+      보정된 삼각격자의 구멍 중 일부를 고르는 것만 가능하다.
+    """
+    X, g = E.place(Q, min_dist=device.min_atom_distance)
+    if X is None:
+        return None, g, f"제약1 — 음수 결합 {g['impossible_pairs']}쌍은 실현 거리 없음"
+
+    if getattr(device, "requires_layout", False):
+        picked, err = L.get_layout(device, n_atoms=Q.shape[0])
+        if picked is None:
+            return None, g, f"제약5(격자) — {err}"
+        lay_name, layout = picked
+
+        # (가) 단순 스냅 — 비교용. 자유 배치를 만든 뒤 가까운 구멍에 붙인다
+        ids0, sn0, _ = L.snap_to_layout(X, layout, device)
+        snap_d = L.coupling_distortion(Q, sn0) if ids0 is not None else {}
+
+        # (나) 격자 직접 탐색 — 실제로 제출할 배치.
+        #     처음부터 격자 위에서만 움직여 목표 결합비에 가장 가까운 배치를 찾는다.
+        #     실측: 잡결합이 1.000 -> 0.016 으로 60배 줄었다.
+        ids, coords, linfo = L.lattice_optimize(
+            Q, layout, device, iters=3000, restarts=3, init_coords=X)
+        if ids is None:
+            return None, g, f"제약5(격자) — {linfo.get('error', linfo)}"
+        try:
+            reg = layout.define_register(*ids)
+            device.validate_register(reg)
+        except Exception as e:
+            return None, g, f"제약5(격자) — 검증 실패: {type(e).__name__}: {e}"
+
+        g["layout"] = {**linfo, "layout": str(lay_name),
+                       "n_traps": int(layout.number_of_traps),
+                       "filling": round(Q.shape[0] / layout.number_of_traps, 4)}
+        g["coupling_distortion"] = L.coupling_distortion(Q, coords)
+        g["coupling_distortion_snap"] = snap_d
+    else:
+        reg = Register.from_coordinates(X, prefix="q")
+        try:
+            device.validate_register(reg)
+        except Exception as e:
+            return None, g, f"제약2 — 배치 검증 실패: {type(e).__name__}: {e}"
+
+    seq = Sequence(reg, device)
+    ch = "rydberg_global"
+    if ch not in device.channels:
+        ch = list(device.channels)[0]
+    seq.declare_channel("ryd", ch)
+    dur = 2000
+    try:
+        seq.add(Pulse(InterpolatedWaveform(dur, [0, 10, 0]),
+                      InterpolatedWaveform(dur, [-15, 0, 15]), 0), "ryd")
+    except Exception as e:
+        return None, g, f"펄스 생성 실패: {type(e).__name__}: {e}"
+    return seq, g, None
+
+
+#===== scan_friendliness =====
+def scan_friendliness(device, max_qubits, seeds=24):
+    """
+    격자 친화도로 인스턴스를 훑어 순위를 낸다.
+
+    ★ 친화도란 (2026-08-14 실측에서 나온 개념)
+      삼각격자(간격 5.0um)가 만들 수 있는 결합비는 1.0 / 0.037 / 0.016 ...
+      뿐이다. 거리가 격자로 이산이고 결합은 거리의 6제곱에 반비례하기 때문이다.
+      그 사이 값(0.5, 0.3 등)은 어떤 배치로도 만들 수 없다.
+      따라서 '목표 결합 분포가 이 이산 집합에 얼마나 가까운가'가 곧 친화도이며,
+      배치를 찾기 전에 문제만 보고 판정할 수 있다 (탐침의 성격).
+    """
+    key = (str(device), max_qubits, seeds)
+    if key in _FRIEND_CACHE:
+        return _FRIEND_CACHE[key]
+    # 친화도는 '격자가 만들 수 있는 결합비 집합'으로 정해지므로
+    # 실제 제출에 쓸 레이아웃과 같은 간격의 것을 써야 한다.
+    picked, err = L.get_layout(device, n_atoms=max_qubits)
+    if picked is None:
+        return []
+    layout = picked[1]
+
+    rows = []
+    for nb in (3, 4, 5, 6):
+        for cf in (0.25, 0.5, 0.75, 1.0):
+            for sd in range(seeds):
+                Q, c0, i0, _ = B.make_instance(n_banks=nb, seed=sd,
+                                               core_frac=cf, weights=WEIGHTS)
+                if not (5 <= i0["n_qubits"] <= max_qubits):
+                    continue
+                Q2, f, r, c2, m = B.gauge_transform(Q, c0)
+                if not m["all_removed"]:
+                    continue                      # 제약1 에 먼저 걸리면 대상 아님
+                sc, det = L.friendliness_score(Q2, layout)
+                if not np.isfinite(sc):
+                    continue
+                rows.append(dict(score=sc, Q=Q2, const=c2, info=i0, detail=det))
+    rows.sort(key=lambda r: r["score"])
+    _FRIEND_CACHE[key] = rows
+    return rows
+
+
+#===== submit =====
+def submit(seq, conn, target, shots, device_name, emu_class, wait):
+    """
+    target: 'emu' | 'qpu'. 반환: (성공여부, 결과 또는 오류)
+
+    ★ 두 백엔드의 샷 지정 방식이 다르다 (2026-08-14 경고로 확인)
+      QPU  : job_params 의 'runs' 가 곧 샷 수다.
+      에뮬 : "The 'runs' parameter is ignored on jobs executed on
+             'EmuMPSBackend'" — 무시된다. 원하는 표본 수는
+             BitStrings 관측량의 num_shots 으로 config 에 넣어야 한다.
+      이걸 모르면 에뮬 결과의 표본 수가 의도와 달라진다.
+    """
+    n = max(int(shots), 1)
+    try:
+        if target == "qpu":
+            bknd = QPUBackend(seq, connection=conn)
+            res = bknd.run(job_params=[{"runs": n}], wait=wait)
+        else:
+            # mimic_qpu=True 로 QPU 와 동일한 제약 검사를 강제한다.
+            # 이게 리허설의 핵심이다 — 실기에서 거부될 것을 여기서 미리 만난다.
+            cfg = None
+            try:
+                from pulser.backend import EmulationConfig, BitStrings
+                cfg = EmulationConfig(
+                    observables=[BitStrings(num_shots=n, evaluation_times=[1.0])])
+            except Exception:
+                pass
+            bknd = (emu_class(seq, connection=conn, mimic_qpu=True, config=cfg)
+                    if cfg is not None
+                    else emu_class(seq, connection=conn, mimic_qpu=True))
+            res = bknd.run(wait=wait)
+        return True, res
+    except Exception as e:
+        return False, f"{type(e).__name__}: {e}"

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets — 클라우드 백엔드 자격증명은 절대 커밋 금지
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# 셸 리다이렉트 오타로 생긴 0바이트 잔여 파일
+np.arange(n))
+rows\[0\]\[1\]
+powershell
+x
+걸음
+
+# OS
+Thumbs.db
+desktop.ini

@@ -1,0 +1,21 @@
+{
+  "note": "에뮬 리허설 4건(8/14) + QPU 실기 2건(8/15) 통합 목록. 제출 스크립트가 같은 파일명에 덮어써서 에뮬 id가 로컬에서 유실됨 — 대화 기록에서 복구. 사용법: python cloud1_fetch.py --in batches_all.json --watch 600",
+  "stages": [
+    {"stage": "B1", "target": "emu", "status": "SUBMITTED",
+     "batch": "d5dcca47-f15d-4f6e-bd91-718c641f8b16",
+     "instance": {"seed": 21}},
+    {"stage": "B2", "target": "emu", "status": "SUBMITTED",
+     "batch": "1f7453dd-c2e0-4d24-aaeb-174676a99f02",
+     "instance": {"seed": 9}},
+    {"stage": "D", "target": "emu", "status": "SUBMITTED",
+     "batch": "ded9952b-72fd-45c5-b4cb-5583d3391fc4"},
+    {"stage": "E", "target": "emu", "status": "SUBMITTED",
+     "batch": "ed2a3602-a517-4094-96dd-07c3b55fd86f"},
+    {"stage": "B1", "target": "qpu", "status": "SUBMITTED",
+     "batch": "4f73800c-581a-429c-9d79-ff21ca3dba0c",
+     "instance": {"seed": 21}},
+    {"stage": "B2", "target": "qpu", "status": "SUBMITTED",
+     "batch": "592d1cc2-3a5b-442b-8c4d-0c3b8bc84bed",
+     "instance": {"seed": 9}}
+  ]
+}

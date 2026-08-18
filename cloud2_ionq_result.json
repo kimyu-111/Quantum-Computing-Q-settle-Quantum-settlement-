@@ -1,0 +1,55 @@
+{
+  "target": "sim",
+  "qubits": 18,
+  "instance": {
+    "n_banks": 6,
+    "n_payments": 8,
+    "n_qubits": 18,
+    "n_slack": 10,
+    "seed": "shock",
+    "source": "shock_instance.json",
+    "weights": [
+      1.0,
+      0.0,
+      0.5
+    ]
+  },
+  "circuit": {
+    "depth": 23,
+    "gates": 145,
+    "two_qubit": 55,
+    "ops": {
+      "rxx": 55,
+      "ry": 36,
+      "rz": 36,
+      "rx": 18,
+      "measure": 18
+    }
+  },
+  "shots": 4000,
+  "seed_transpiler": 42,
+  "sim": {
+    "ideal_exact": 0.7358872055937193,
+    "ideal": {
+      "n": 1,
+      "median": 0.7373288763493621,
+      "q25": 0.7373288763493621,
+      "q75": 0.7373288763493621,
+      "min": 0.7373288763493621,
+      "max": 0.7373288763493621
+    },
+    "noisy": {
+      "n": 1,
+      "median": 0.6001720436702649,
+      "q25": 0.6001720436702649,
+      "q75": 0.6001720436702649,
+      "min": 0.6001720436702649,
+      "max": 0.6001720436702649
+    }
+  },
+  "attenuation": {
+    "median_diff": 0.13715683267909717,
+    "noisy_iqr": 0.0,
+    "resolvable": true
+  }
+}

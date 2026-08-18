@@ -1,0 +1,31 @@
+{
+ "source": "qs_core",
+ "n": 18,
+ "min_energy": -11.0,
+ "degeneracy": 2,
+ "gap": 1.5,
+ "neg_frac_before": 0.43636363636363634,
+ "flip": [
+  1,
+  2,
+  4,
+  5,
+  7,
+  11,
+  12,
+  13,
+  16,
+  17
+ ],
+ "recipe": {
+  "core": "all",
+  "call": "w+pen",
+  "weights": [
+   1.0,
+   0.0,
+   0.5
+  ],
+  "penalty": 20.0
+ },
+ "note": "measured y -> problem x via qs_core.decode_flips(bits, flip)"
+}

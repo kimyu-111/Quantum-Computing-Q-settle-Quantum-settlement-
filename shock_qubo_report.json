@@ -1,0 +1,39 @@
+{
+ "n": 18,
+ "n_payments": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "penalty": 20.0,
+ "min_energy": -11.0,
+ "degeneracy": 2,
+ "gap": 1.5,
+ "neg_frac": 0.43636363636363634,
+ "flip_indices": [
+  1,
+  2,
+  4,
+  5,
+  7,
+  11,
+  12,
+  13,
+  16,
+  17
+ ],
+ "distinct_couplings": [
+  40.0,
+  80.0,
+  160.0,
+  320.0
+ ],
+ "required_distances_um": [
+  5.0,
+  5.612,
+  6.3,
+  7.071
+ ],
+ "decode_note": "problem bit x_k = measured y_k XOR (k in flip_indices); use qs_core.decode_flips in-pipeline"
+}

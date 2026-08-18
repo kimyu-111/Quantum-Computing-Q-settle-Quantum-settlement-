@@ -1,0 +1,58 @@
+{
+ "passed": true,
+ "stats": {
+  "n_tx": 30313,
+  "n_banks": 130,
+  "n_days": 1,
+  "top_share": 0.5630434915859659,
+  "recip_pairs": 244,
+  "mean_over_median": 3.00414628037369,
+  "amt_min": 5005530088.9,
+  "amt_max": 16434587272727.3
+ },
+ "slices": [
+  {
+   "target_q": 7,
+   "qubits": 7,
+   "npay": 3,
+   "banks": 4,
+   "rep": true
+  },
+  {
+   "target_q": 15,
+   "qubits": 15,
+   "npay": 6,
+   "banks": 5,
+   "rep": true
+  },
+  {
+   "target_q": 18,
+   "qubits": 18,
+   "npay": 8,
+   "banks": 5,
+   "rep": true
+  },
+  {
+   "target_q": 20,
+   "qubits": 20,
+   "npay": 10,
+   "banks": 5,
+   "rep": true
+  },
+  {
+   "target_q": 22,
+   "qubits": 22,
+   "npay": 12,
+   "banks": 5,
+   "rep": true
+  },
+  {
+   "target_q": 24,
+   "qubits": 23,
+   "npay": 11,
+   "banks": 5,
+   "rep": true
+  }
+ ],
+ "alpha": 0.25
+}

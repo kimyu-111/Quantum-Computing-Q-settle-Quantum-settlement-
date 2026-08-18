@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "cond": "A",
+   "feasible_to_run": false,
+   "npay_fit": 0,
+   "qubits": null
+  },
+  {
+   "cond": "B1",
+   "feasible_to_run": false,
+   "npay_fit": 0,
+   "qubits": null
+  },
+  {
+   "cond": "B2",
+   "method": "이상적QAA(상한선)",
+   "feasible_to_run": true,
+   "npay_fit": 6,
+   "qubits": 15,
+   "settled_median": 9.0,
+   "settled_frac": 1.0,
+   "settled_raw_median": 3.0,
+   "energy_score_median": 0.8625499999999999,
+   "feas_rate_mean": 0.8291,
+   "n_seeds": 8
+  },
+  {
+   "cond": "B2",
+   "method": "워름0.10",
+   "feasible_to_run": true,
+   "npay_fit": 6,
+   "qubits": 15,
+   "settled_median": 9.0,
+   "settled_frac": 1.0,
+   "settled_raw_median": 3.0,
+   "energy_score_median": 0.89215,
+   "feas_rate_mean": 0.6591875,
+   "n_seeds": 8
+  }
+ ],
+ "meta": {
+  "npay_full": 12,
+  "ref_full": 9.0,
+  "n_banks": 5
+ },
+ "gauge": {
+  "qubits": 18,
+  "npay": 8,
+  "neg_before": 0.4689655172413793,
+  "neg_after": 0.0,
+  "all_removed": true,
+  "n_flips": 6,
+  "scores": {
+   "게이트(워름0.10)": 0.8935500000000001,
+   "아날로그(이상적QAA)": 0.8634
+  }
+ },
+ "config": {
+  "budget": 16,
+  "seeds": 8,
+  "alpha": 0.25,
+  "levels": 7,
+  "npay_full": 12,
+  "steps": 400,
+  "shots": 512,
+  "csv": "합성데이터_은행거래_202606.csv"
+ }
+}

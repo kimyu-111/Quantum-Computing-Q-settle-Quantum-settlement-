@@ -1,0 +1,98 @@
+{
+  "source_csv": "ledger_stress70.csv",
+  "stress_level": 70,
+  "window": "09:00-12:00",
+  "weights": [
+    1.0,
+    0.0,
+    0.5
+  ],
+  "max_levels": 8,
+  "alpha": 0.35,
+  "n_qubits": 9,
+  "banks": [
+    "Bank_000",
+    "Bank_001",
+    "Bank_002",
+    "Bank_005",
+    "Bank_011"
+  ],
+  "payments": [
+    [
+      "Bank_001",
+      "Bank_002",
+      8,
+      3.0
+    ],
+    [
+      "Bank_000",
+      "Bank_005",
+      1,
+      1.0
+    ],
+    [
+      "Bank_001",
+      "Bank_000",
+      1,
+      1.0
+    ],
+    [
+      "Bank_011",
+      "Bank_002",
+      1,
+      1.0
+    ],
+    [
+      "Bank_001",
+      "Bank_011",
+      1,
+      3.0
+    ]
+  ],
+  "balances": {
+    "Bank_000": 0,
+    "Bank_001": 3,
+    "Bank_002": 0,
+    "Bank_005": 0,
+    "Bank_011": 0
+  },
+  "meta": {
+    "mode": "shock_stress",
+    "alpha": 0.35,
+    "max_levels": 8,
+    "backlog": [
+      0,
+      4
+    ],
+    "backlog_weight": 3.0
+  },
+  "audit": {
+    "e_best": -2.5,
+    "k_opt": 4,
+    "single": 2,
+    "n_feasible": 9,
+    "violation": 0.0,
+    "best_x": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "friendliness": {
+    "score": 0.4073030988724824,
+    "n_couplings": 16,
+    "rel_error_median": 0.4073,
+    "rel_error_mean": 0.5347,
+    "frac_within_10pct": 0.0625,
+    "achievable": [
+      1.0,
+      0.03704,
+      0.01562,
+      0.00292,
+      0.00137
+    ]
+  },
+  "note": "shock_pair.py 산출. slack_layout 패치 적용. 파스칼 탑재 시 to_step_convention -> gauge_transform 순서 필수"
+}

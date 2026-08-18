@@ -1,0 +1,42 @@
+{
+  "n_qubits": 8,
+  "qaoa_layers": 2,
+  "shots": 512,
+  "circuit": {
+    "depth": 56,
+    "total_gates": 160,
+    "two_qubit_gates": 44,
+    "ops": {
+      "rz": 49,
+      "rx": 46,
+      "rxx": 44,
+      "ry": 21,
+      "measure": 8
+    }
+  },
+  "ideal": {
+    "energy_score": 0.47988962572674415,
+    "success_prob": 0.005859375,
+    "mean_energy": -16.508203124999998,
+    "best_energy": -34.4
+  },
+  "noisy": {
+    "energy_score": 0.46786995821220934,
+    "success_prob": 0.0,
+    "mean_energy": -16.0947265625,
+    "best_energy": -34.4
+  },
+  "classical": {
+    "x": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "energy": -34.4
+  }
+}

@@ -1,0 +1,107 @@
+{
+ "diags": [
+  {
+   "qubits": 7,
+   "npay": 3,
+   "n_edges": 9,
+   "neg_before": 0.208,
+   "neg_after": 0.0,
+   "all_neg_removed": true,
+   "dyn_range": 14.0,
+   "dist_ratio": 1.55,
+   "radius_ok": true,
+   "atoms_ok": true,
+   "spec": {
+    "max_atoms": 80,
+    "min_dist_um": 5.0,
+    "max_radius_um": 38.0
+   },
+   "embed_nrmse": 0.11359124764320383
+  },
+  {
+   "qubits": 15,
+   "npay": 6,
+   "n_edges": 52,
+   "neg_before": 0.5,
+   "neg_after": 0.0,
+   "all_neg_removed": true,
+   "dyn_range": 28.0,
+   "dist_ratio": 1.74,
+   "radius_ok": true,
+   "atoms_ok": true,
+   "spec": {
+    "max_atoms": 80,
+    "min_dist_um": 5.0,
+    "max_radius_um": 38.0
+   }
+  },
+  {
+   "qubits": 18,
+   "npay": 8,
+   "n_edges": 74,
+   "neg_before": 0.469,
+   "neg_after": 0.0,
+   "all_neg_removed": true,
+   "dyn_range": 28.0,
+   "dist_ratio": 1.74,
+   "radius_ok": true,
+   "atoms_ok": true,
+   "spec": {
+    "max_atoms": 80,
+    "min_dist_um": 5.0,
+    "max_radius_um": 38.0
+   }
+  },
+  {
+   "qubits": 20,
+   "npay": 10,
+   "n_edges": 98,
+   "neg_before": 0.469,
+   "neg_after": 0.036,
+   "all_neg_removed": false,
+   "dyn_range": 28.0,
+   "dist_ratio": 1.74,
+   "radius_ok": true,
+   "atoms_ok": true,
+   "spec": {
+    "max_atoms": 80,
+    "min_dist_um": 5.0,
+    "max_radius_um": 38.0
+   }
+  },
+  {
+   "qubits": 22,
+   "npay": 12,
+   "n_edges": 113,
+   "neg_before": 0.455,
+   "neg_after": 0.0,
+   "all_neg_removed": true,
+   "dyn_range": 28.0,
+   "dist_ratio": 1.74,
+   "radius_ok": true,
+   "atoms_ok": true,
+   "spec": {
+    "max_atoms": 80,
+    "min_dist_um": 5.0,
+    "max_radius_um": 38.0
+   }
+  },
+  {
+   "qubits": 23,
+   "npay": 11,
+   "n_edges": 106,
+   "neg_before": 0.464,
+   "neg_after": 0.055,
+   "all_neg_removed": false,
+   "dyn_range": 28.0,
+   "dist_ratio": 1.74,
+   "radius_ok": true,
+   "atoms_ok": true,
+   "spec": {
+    "max_atoms": 80,
+    "min_dist_um": 5.0,
+    "max_radius_um": 38.0
+   }
+  }
+ ]
+}
