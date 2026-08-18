@@ -32,6 +32,7 @@ import json
 import math
 import os
 import sys
+import time
 
 import numpy as np
 
@@ -58,10 +59,32 @@ RESID_OK = 0.05           # 게이지 후 남는 음수 무게 비율 상한
 GATE_QUBIT_MAX = 36       # IonQ Forte 큐빗 수
 PHOTON_MAX = 3            # Quandela 투과율 5.77% -> 3광자 상한 (부록 §7-1)
 MILP_CAP = 22             # qs_core.exact_reference 의 전수 상한
-ADOPT_P = 0.010           # 성공확률 — 이상이면 채택 (1,000샷에 10회 이상)
-HOLD_P = 0.001            # 이상이면 보류, 미만이면 부적합
+ADOPT_P = 0.010           # 성공확률 — 이상이어야 양자가 답을 찾는다고 본다
+HOLD_P = 0.001            # 미만이면 답을 못 찾는 것으로 본다
+SPEED_WIN = 1.0           # 양자시간/고전시간 — 이하면 양자가 빠르다
+SPEED_BAND = 10.0         # 이하면 조건부, 초과면 보류 (고전이 압도적)
 NOISE_L = (0.15, 0.45)    # 실기 감쇠 계수 범위 (파스칼 실측, 부록 §13-3)
 TARGET_HITS = 20          # 실기 샷 수 권고 기준 — 최적 상태 기대 관측 횟수
+SHOT_SECONDS = 0.008      # 샷 하나에 걸리는 시간 — ★가정이다 (부록 잔존 6번)
+MILP_REPEAT = 11          # 고전 시간 계측 반복 (첫 회는 예열이라 버린다).
+                          # 밀리초 이하라 흔들려서 중앙값을 쓴다.
+
+# 자가검사 기준값 — 인수인계 부록에 적힌 값이다. 우리가 고른 값이 아니다.
+KNOWN_VALUES = {
+    "shock_instance.json": [
+        # (이름, 결과에서 꺼내는 경로, 기대값, 허용오차, 출처)
+        ("최적 에너지", ("ref", "e_best"), -11.0, 1e-6, "§24-5"),
+        ("게이지 후 음수 결합 수", ("p1", "gauge", "n_neg_left"), 0.0, 0.5, "§25-3"),
+        ("음수 결합 비율(개수)", ("p3", "neg_count_ratio"), 0.436, 0.005, "§25-3"),
+        ("격자 실현 오차", ("p1", "lattice", "placed", "rel_error_median"),
+         0.97, 0.02, "§25-3"),
+        ("축퇴", ("p3", "degeneracy"), 2.0, 0.5, "§25-3"),
+        ("준위 간격", ("p3", "level_gap"), 1.5, 1e-6, "§25-3"),
+        ("유동성 효율", ("p2", "greedy", "liq_efficiency"), 5.5, 0.01, "§16"),
+        ("성공확률 p=1 워름0.10", ("p2", "quantum", "success_prob"),
+         0.04737, 5e-4, "§24-3"),
+    ],
+}
 
 
 # ============================================================================
@@ -195,11 +218,25 @@ def probe2(inst, Q_sym, const, n, npay, diag, opt_mask, ref, args):
     out = {}
 
     # (1) 탐욕 대비 — 난이도의 정의는 금액 축이다 (부록 §17)
+    #     난이도 100% 는 '탐욕이 한 건도 처리하지 못한다'는 뜻이다. 그 실질을
+    #     같이 낸다 — 성사 건수와 유동성 효율(최적 settle / 최적 liq_used).
+    #     유동성 효율은 부록 §16 의 세 지표 중 하나이며, 탐욕이 0건이면
+    #     LSM 절감은 정의 불가가 되고 이 값이 대신 답한다.
     gx, _ = greedy(inst, "value")
-    gv = C.raw_objectives(inst, gx)["settle"]
+    gro = C.raw_objectives(inst, gx)
+    gv = float(gro["settle"])
     best_settle = float(ref["best_settle"])
-    out["greedy"] = dict(greedy_settle=gv, best_settle=best_settle,
-                         hardness=1.0 - gv / max(best_settle, 1e-9))
+    g = dict(greedy_settle=gv, greedy_count=int(sum(gx)),
+             greedy_liq=float(gro["liq_used"]),
+             best_settle=best_settle, npay=npay,
+             hardness=1.0 - gv / max(best_settle, 1e-9))
+    bx = ref.get("best_x")
+    if bx is not None:
+        bro = C.raw_objectives(inst, bx)
+        liq = float(bro["liq_used"])
+        g.update(best_count=int(sum(bx)), best_liq=liq,
+                 liq_efficiency=float(bro["settle"]) / max(liq, 1e-12))
+    out["greedy"] = g
 
     # (2) 성공확률 + 에너지점수 — 저장된 각도로 상태벡터 한 번
     if not os.path.exists(args.angles):
@@ -285,6 +322,18 @@ def print_probe2(p2):
     g = p2["greedy"]
     print("  탐욕 대비  : 난이도 %.1f%%  (탐욕 %.1f / 최적 %.1f, 금액 축)"
           % (g["hardness"] * 100, g["greedy_settle"], g["best_settle"]))
+    print("               탐욕은 결제 %d건 중 %d건 처리 — %s"
+          % (g["npay"], g["greedy_count"],
+             "한 건도 못 한다. 이것이 교착의 정의다"
+             if g["greedy_count"] == 0 else "나머지가 남는다"))
+    if "liq_efficiency" in g:
+        print("  유동성 효율: %.2f배  (최적해는 현금 %.1f 로 %.1f 을 처리,"
+              " 결제 %d건 전부 성사)"
+              % (g["liq_efficiency"], g["best_liq"], g["best_settle"],
+                 g["best_count"]))
+        if g["greedy_count"] == 0:
+            print("               탐욕이 0건이라 LSM 절감은 정의 불가."
+                  " 유동성 축은 이 값이 답한다 (부록 §16)")
     if q.get("available"):
         # ★ 함정 45 대비 — 각도를 만들 때 기록된 점수와 지금 다시 잰 점수를
         #   나란히 둔다. 크게 벌어지면 규약·좌표·상수항을 의심할 자리다.
@@ -338,9 +387,58 @@ def print_probe3(p3, n):
 
 
 # ============================================================================
+# 고전 대비 — 판정의 기준선. "찾았나"가 아니라 "몇 번 만에 찾나"를 잰다.
+# ============================================================================
+def classical_compare(inst, p2, args):
+    """
+    같은 문제를 고전(MILP)이 얼마 만에 푸는지 재고, 양자가 같은 답을
+    얻는 데 드는 시간과 나란히 둔다.
+
+    ★ 왜 이게 판정 기준인가 (부록 §15)
+      '최적을 찾았나'로는 갈리지 않는다 — 무작위 비트를 수선기에 넣어도
+      금액비가 1.00 이 나온다. 성공확률이 필요한 이유는 '몇 번 만에 찾나'
+      이고, 그게 곧 시간이며, 교차점 계산의 입력이다.
+
+    샷 시간은 <가정>이다. 파스칼 실제 소요로 교체하는 것이 미해결 항목이다.
+    """
+    ts = []
+    for _ in range(MILP_REPEAT):
+        t0 = time.perf_counter()
+        C.milp_best_settle(inst)
+        ts.append(time.perf_counter() - t0)
+    t_milp = float(np.median(ts[1:])) if len(ts) > 1 else float(ts[0])
+    out = dict(t_milp=t_milp, t_milp_first=float(ts[0]), repeat=MILP_REPEAT,
+               shot_seconds=args.shot_seconds)
+
+    q = p2.get("quantum", {})
+    if q.get("available"):
+        shots = int(math.ceil(TARGET_HITS / max(q["success_prob"], 1e-12)))
+        t_q = shots * args.shot_seconds
+        out.update(shots=shots, t_quantum=t_q,
+                   ratio=t_q / max(t_milp, 1e-12),
+                   shot_seconds_needed=t_milp / max(shots, 1))
+
+    # 기록된 교차점 — 새로 계산하지 않는다. 파일에 적힌 것을 읽어 인용한다.
+    if os.path.exists(args.crossover):
+        try:
+            cr = json.load(open(args.crossover, encoding="utf-8"))
+            rows = cr.get("crossovers", [])
+            fit = cr.get("fit", {})
+            out["crossover"] = dict(
+                file=args.crossover, fit=fit, rows=rows,
+                shot_seconds=cr.get("shot_seconds"),
+                fit_ok=bool(fit.get("r2") is not None and fit["r2"] >= 0.9),
+                nearest=(min((r["n_crossover"] for r in rows
+                              if r.get("n_crossover")), default=None)))
+        except Exception as e:
+            out["crossover"] = dict(file=args.crossover, error=str(e))
+    return out
+
+
+# ============================================================================
 # PACE 처방 — 측정값에 규약을 적용한다 (규약은 전부 여기 명시)
 # ============================================================================
-def pace(p1, p2, p3, n, npay, args):
+def pace(p1, p2, p3, cc, n, npay, args):
     g = p1["gauge"]
     lat = p1.get("lattice", {})
     pl = p1["place"]
@@ -396,26 +494,73 @@ def pace(p1, p2, p3, n, npay, args):
         run["layers"] = q["layers"]
         run["warm_eps"] = q["warm_eps"]
         run["backend"] = "ionq_qpu"        # 함정 36: qpu.forte-1 은 없는 이름이다
-        run["shots"] = int(math.ceil(TARGET_HITS / max(ps, 1e-12)))
+        run["shots"] = cc.get("shots", int(math.ceil(TARGET_HITS
+                                                     / max(ps, 1e-12))))
         run["pred_lo"] = ps * NOISE_L[0]
         run["pred_hi"] = ps * NOISE_L[1]
-    # (4) 최종 판정
+
+    # (4) 최종 판정 — ★ 성공확률만 보지 않는다. 고전과 나란히 놓고 판정한다.
+    #     판정선: 양자시간/고전시간 <= SPEED_WIN 이면 채택,
+    #             <= SPEED_BAND 이면 조건부, 초과면 보류.
+    #     답을 아예 못 찾으면(성공확률 < HOLD_P) 시간과 무관하게 보류.
+    ratio = cc.get("ratio")
     if not q.get("available"):
-        verdict, vwhy = "판정 보류", "성공확률 미측정 (각도 파일 필요)"
-    elif q["success_prob"] >= ADOPT_P:
-        verdict, vwhy = "채택", ("무잡음 성공확률 %.2f%% >= %.1f%%"
-                                 % (q["success_prob"] * 100, ADOPT_P * 100))
-    elif q["success_prob"] >= HOLD_P:
-        verdict, vwhy = "보류", ("무잡음 성공확률 %.2f%% — 채택선 %.1f%% 미만"
-                                 % (q["success_prob"] * 100, ADOPT_P * 100))
+        verdict, vwhy = "보류", "성공확률 미측정 (각도 파일이 필요하다)"
+    elif q["success_prob"] < HOLD_P:
+        verdict, vwhy = "보류", ("무잡음 성공확률 %.4f%% < %.1f%% — 양자가"
+                                 " 최적해를 사실상 못 찾는다"
+                                 % (q["success_prob"] * 100, HOLD_P * 100))
+    elif ratio is None:
+        verdict, vwhy = "보류", "고전 대비 시간을 재지 못했다"
+    elif ratio > SPEED_BAND:
+        verdict, vwhy = "보류", ("고전(MILP)이 %s배 빠르다 — 이 크기에서"
+                                 " 양자를 쓸 이유가 없다" % _x(ratio))
+    elif ratio > SPEED_WIN:
+        verdict, vwhy = "조건부", ("고전이 아직 %s배 빠르다 (%.0f배 이내)"
+                                   % (_x(ratio), SPEED_BAND))
+    elif q["success_prob"] < ADOPT_P:
+        verdict, vwhy = "조건부", ("시간은 앞서나 성공확률 %.2f%% 이 채택선"
+                                   " %.1f%% 미만" % (q["success_prob"] * 100,
+                                                     ADOPT_P * 100))
     else:
-        verdict, vwhy = "부적합", ("무잡음 성공확률 %.4f%% < %.1f%%"
-                                   % (q["success_prob"] * 100, HOLD_P * 100))
+        verdict, vwhy = "채택", ("양자가 고전보다 빠르고 성공확률 %.2f%% >="
+                                 " %.1f%%" % (q["success_prob"] * 100,
+                                              ADOPT_P * 100))
+
+    # (5) 재검토 조건 — 판정을 뒤집으려면 무엇이 바뀌어야 하는가
+    trig = []
+    if ratio is not None and ratio > SPEED_WIN:
+        need = cc.get("shot_seconds_needed")
+        if need:
+            trig.append("샷 시간이 %s 이하로 내려가면 (지금 가정 %s)"
+                        % (_ms(need), _ms(cc["shot_seconds"])))
+    cx = cc.get("crossover", {})
+    if cx.get("nearest"):
+        near = min((r for r in cx["rows"] if r.get("n_crossover")),
+                   key=lambda r: r["n_crossover"])
+        trig.append("결제 건수가 %s건을 넘으면 [%s]"
+                    % (format(int(round(near["n_crossover"])), ","),
+                       near.get("definition", "?")))
     return dict(grade=grade, grade_why=why, platforms=plat, recommend=rec,
-                run=run, verdict=verdict, verdict_why=vwhy)
+                run=run, verdict=verdict, verdict_why=vwhy, triggers=trig)
 
 
-def print_pace(pc, p2):
+def _x(r):
+    """배율을 읽기 쉽게."""
+    return ("%s" % format(int(round(r)), ",")) if r >= 10 else "%.1f" % r
+
+
+def _ms(s):
+    if s >= 60:
+        return "%.1f 분" % (s / 60)
+    if s >= 1:
+        return "%.2f 초" % s
+    if s >= 1e-3:
+        return "%.3g ms" % (s * 1e3)
+    return "%.3g us" % (s * 1e6)
+
+
+def print_pace(pc, p2, cc):
     print("\n[PACE 처방]")
     print("  인코딩 등급: %s — %s" % (pc["grade"], pc["grade_why"]))
     print("  권고 플랫폼: %s" % pc["recommend"])
@@ -434,11 +579,99 @@ def print_pace(pc, p2):
               % NOISE_L)
     else:
         print("  실행 설정  : 없음 (성공확률 미측정)")
+
+    # ── 고전 대비 — 판정의 근거 ────────────────────────────────────────
+    print("  고전 대비  :")
+    print("      고전(MILP)  %s   (%d회 중앙값, 첫 회 %s 는 예열이라 버림)"
+          % (_ms(cc["t_milp"]), cc["repeat"] - 1, _ms(cc["t_milp_first"])))
+    if cc.get("t_quantum") is not None:
+        print("      양자        %s   (%s샷 x %s/샷)"
+              % (_ms(cc["t_quantum"]), format(cc["shots"], ","),
+                 _ms(cc["shot_seconds"])))
+        print("      -> 고전이 %s배 빠르다   ※ 샷 시간은 <가정>이다"
+              " (파스칼 실측으로 교체 예정)" % _x(cc["ratio"]))
+    cx = cc.get("crossover", {})
+    if cx.get("rows"):
+        print("      기록된 교차점 (%s):" % cx["file"])
+        for r in cx["rows"]:
+            print("        %-24s %s건"
+                  % (r.get("definition", "?"),
+                     format(int(round(r["n_crossover"])), ",")))
+        f = cx.get("fit") or {}
+        if f:
+            print("        적합 %s  (a=%.3g, b=%.3f, R2=%.3f)%s"
+                  % (f.get("form", "?"), f.get("a", float("nan")),
+                     f.get("b", float("nan")), f.get("r2", float("nan")),
+                     "" if cx.get("fit_ok") else
+                     "  ★R2 낮음 — 이 교차점은 신뢰 구간이 넓다"))
+
     print("  최종 판정  : %s — %s" % (pc["verdict"], pc["verdict_why"]))
+    for t in pc.get("triggers", []):
+        print("      재검토 조건: %s" % t)
+
     print("\n  ※ 등급·판정선은 <규약>이지 측정값이 아니다."
           " 파일 상단 상수에 전부 적어 두었다.")
     print("     난이도의 정의는 금액 축(1 - 탐욕/최적)이다."
           " 유동성 축은 gridlock_scan 이 따로 잰다.")
+
+
+# ============================================================================
+# 자가검사 — 알려진 기준값과 대조한다. 항상 돌리고, 결과를 한 줄로 남긴다.
+# ============================================================================
+def _dig(d, path):
+    cur = d
+    for k in path:
+        if not isinstance(cur, dict) or k not in cur:
+            return None
+        cur = cur[k]
+    return cur
+
+
+def run_self_check(instance, ctx, p2):
+    """KNOWN_VALUES 에 이 인스턴스가 있으면 항목별로 대조한다. 없으면 None."""
+    spec = KNOWN_VALUES.get(os.path.basename(instance))
+    if not spec:
+        return None
+    q = p2.get("quantum", {})
+    rows = []
+    for name, path, want, tol, src in spec:
+        # 성공확률 기준값은 p=1 / 워름0.10 조합에서만 뜻이 있다
+        if name.startswith("성공확률") and not (
+                q.get("available") and q.get("layers") == 1
+                and q.get("variant") == "워름0.10"):
+            continue
+        got = _dig(ctx, path)
+        ok = got is not None and abs(float(got) - want) <= tol
+        rows.append((name, got, want, bool(ok), src))
+    return rows
+
+
+def print_check_table(rows):
+    print("[자가검사] 알려진 값과 항목별 대조 (출처: 인수인계 부록)")
+    for name, got, want, ok, src in rows:
+        g = "없음" if got is None else "%-10.5g" % float(got)
+        print("  %-22s 측정 %s 기대 %-8.5g %-6s %s"
+              % (name, g, want, "PASS" if ok else "★FAIL", src))
+
+
+def print_check_summary(rows, audit_ok):
+    """★ 화면 마지막 한 줄 — 이 실행의 값들이 검증됐다는 표시."""
+    if rows:
+        n_ok = sum(1 for r in rows if r[3])
+        if n_ok == len(rows):
+            print("[자가검사] %d개 항목 전부 통과 — 인수인계 부록의 기준값과"
+                  " 일치한다 (항목별 확인: --self-check)" % len(rows))
+        else:
+            print("[자가검사] ★ %d개 중 %d개만 통과 — --self-check 로 어느"
+                  " 항목인지 확인할 것" % (len(rows), n_ok))
+    elif audit_ok is True:
+        print("[자가검사] 이 인스턴스의 기준값 목록은 없다."
+              " 정답지(audit.e_best) 대조는 일치.")
+    elif audit_ok is False:
+        print("[자가검사] ★ 정답지(audit.e_best) 불일치.")
+    else:
+        print("[자가검사] 이 인스턴스에는 기준값도 정답지(audit)도 없다."
+              " 대조하지 못했다.")
 
 
 # ============================================================================
@@ -449,6 +682,10 @@ def main():
     ap.add_argument("--angles", default="ionq_shock_s30.json")
     ap.add_argument("--launch-result", default="ionq_launch_result.json",
                     help="기록된 클라우드 실행 결과 (읽기만 한다)")
+    ap.add_argument("--crossover", default="crossover_result.json",
+                    help="기록된 교차점 계산 결과 (읽기만 한다)")
+    ap.add_argument("--shot-seconds", type=float, default=SHOT_SECONDS,
+                    help="샷 하나에 걸리는 시간. ★실측이 아니라 가정이다")
     ap.add_argument("--variant", default=None, help="생략하면 각도 파일의 최고 변형")
     ap.add_argument("--layers", type=int, default=1)
     ap.add_argument("--max-qubits", type=int, default=24,
@@ -475,10 +712,12 @@ def main():
     print("  최적 금액 %.1f / 최적 에너지 %.3f / 찍기 기준 %.3f"
           % (ref["best_settle"], ref["e_best"], ref["e_rand"]))
     aud = raw.get("audit", {})
+    audit_ok = None
     if aud.get("e_best") is not None:
         d = abs(float(ref["e_best"]) - float(aud["e_best"]))
+        audit_ok = bool(d < 1e-6)
         print("  정답지 대조 %s (계산 %.3f / audit %.3f)"
-              % ("일치" if d < 1e-6 else "★불일치", ref["e_best"],
+              % ("일치" if audit_ok else "★불일치", ref["e_best"],
                  float(aud["e_best"])))
 
     # 전수 점수표는 한 번만 만들어 탐침 2·3 이 공유한다
@@ -493,46 +732,31 @@ def main():
     print_probe2(p2)
     print_probe3(p3, n)
     print(SUB)
-    pc = pace(p1, p2, p3, n, npay, args)
-    print_pace(pc, p2)
+    cc = classical_compare(inst, p2, args)
+    pc = pace(p1, p2, p3, cc, n, npay, args)
+    print_pace(pc, p2, cc)
 
-    if args.self_check:
+    checks = run_self_check(args.instance,
+                            dict(ref=ref, p1=p1, p2=p2, p3=p3), p2)
+    if args.self_check and checks:
         print(SUB)
-        print("[자가검사] shock_instance.json 의 알려진 값과 대조 (출처: 인수인계 부록)")
-        lat = p1.get("lattice", {})
-        placed = lat.get("placed", {})
-        nan = float("nan")
-        checks = [
-            ("최적 에너지", float(ref["e_best"]), -11.0, 1e-6, "§24-5"),
-            ("게이지 후 음수 결합 수", float(p1["gauge"]["n_neg_left"]), 0.0, 0.5,
-             "§25-3"),
-            ("음수 결합 비율(개수)", p3["neg_count_ratio"], 0.436, 0.005, "§25-3"),
-            ("격자 실현 오차", float(placed.get("rel_error_median", nan)),
-             0.97, 0.02, "§25-3"),
-            ("축퇴", float(p3["degeneracy"]), 2.0, 0.5, "§25-3"),
-            ("준위 간격", p3["level_gap"], 1.5, 1e-6, "§25-3"),
-        ]
-        q = p2.get("quantum", {})
-        if (q.get("available") and q["layers"] == 1
-                and q["variant"] == "워름0.10"):
-            checks.append(("성공확률 p=1 워름0.10", q["success_prob"], 0.04737,
-                           5e-4, "§24-3"))
-        allok = True
-        for name, got, want, tol, src in checks:
-            ok = abs(got - want) <= tol
-            allok &= ok
-            print("  %-22s 측정 %-10.5g 기대 %-8.5g %-6s %s"
-                  % (name, got, want, "PASS" if ok else "★FAIL", src))
-        print("  결과: %s" % ("전부 통과" if allok else "★불일치 있음"))
+        print_check_table(checks)
 
     if args.json:
         json.dump(dict(instance=args.instance, qubits=n, npay=npay,
                        weights=list(W), reference={k: v for k, v in ref.items()
                                                    if k != "best_x"},
-                       probe1=p1, probe2=p2, probe3=p3, pace=pc),
+                       probe1=p1, probe2=p2, probe3=p3,
+                       classical=cc, pace=pc,
+                       self_check=[dict(name=a, got=b, want=c, pass_=d,
+                                        source=e) for a, b, c, d, e
+                                   in (checks or [])]),
                   open(args.json, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1, default=str)
         print("\n저장: %s" % args.json)
+
+    print(SUB)
+    print_check_summary(checks, audit_ok)
     print(BAR)
 
 

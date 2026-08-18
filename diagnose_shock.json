@@ -92,8 +92,14 @@
  "probe2": {
   "greedy": {
    "greedy_settle": 0.0,
+   "greedy_count": 0,
+   "greedy_liq": 0.0,
    "best_settle": 11.0,
-   "hardness": 1.0
+   "npay": 8,
+   "hardness": 1.0,
+   "best_count": 8,
+   "best_liq": 2.0,
+   "liq_efficiency": 5.5
   },
   "quantum": {
    "available": true,
@@ -125,6 +131,48 @@
   "n_neg_edges": 24,
   "neg_count_ratio": 0.43636363636363634,
   "neg_weight_ratio": 0.5233644859813084
+ },
+ "classical": {
+  "t_milp": 0.000674300012178719,
+  "t_milp_first": 0.0030128000071272254,
+  "repeat": 11,
+  "shot_seconds": 0.008,
+  "shots": 423,
+  "t_quantum": 3.384,
+  "ratio": 5018.537652203233,
+  "shot_seconds_needed": 1.5940898633066643e-06,
+  "crossover": {
+   "file": "crossover_result.json",
+   "fit": {
+    "a": 0.0035001163027557876,
+    "b": 0.570268797635285,
+    "r2": 0.17825579559766203,
+    "form": "T = a x N^b"
+   },
+   "rows": [
+    {
+     "definition": "A 낙관: 배치 1회(500샷)",
+     "t_quantum": 4.0,
+     "n_crossover": 230326.5956620923,
+     "note": "정답 여부를 따지지 않는다. 하드웨어 사양만 반영"
+    },
+    {
+     "definition": "B 엄격: 최적해 1회 도달",
+     "t_quantum": 2.6666666666666665,
+     "n_crossover": 113124.76004855882,
+     "note": "성공확률 p_opt=0.0030 실측 반영"
+    },
+    {
+     "definition": "C 실무: 어림법 초과 1회",
+     "t_quantum": 0.08,
+     "n_crossover": 241.6016492700072,
+     "note": "p_greedy=0.1000 실측 반영"
+    }
+   ],
+   "shot_seconds": 0.008,
+   "fit_ok": false,
+   "nearest": 241.6016492700072
+  }
  },
  "pace": {
   "grade": "B",
@@ -161,7 +209,69 @@
    "pred_lo": 0.007105442270629282,
    "pred_hi": 0.02131632681188785
   },
-  "verdict": "채택",
-  "verdict_why": "무잡음 성공확률 4.74% >= 1.0%"
- }
+  "verdict": "보류",
+  "verdict_why": "고전(MILP)이 5,019배 빠르다 — 이 크기에서 양자를 쓸 이유가 없다",
+  "triggers": [
+   "샷 시간이 1.59 us 이하로 내려가면 (지금 가정 8 ms)",
+   "결제 건수가 242건을 넘으면 [C 실무: 어림법 초과 1회]"
+  ]
+ },
+ "self_check": [
+  {
+   "name": "최적 에너지",
+   "got": -11.0,
+   "want": -11.0,
+   "pass_": true,
+   "source": "§24-5"
+  },
+  {
+   "name": "게이지 후 음수 결합 수",
+   "got": 0,
+   "want": 0.0,
+   "pass_": true,
+   "source": "§25-3"
+  },
+  {
+   "name": "음수 결합 비율(개수)",
+   "got": 0.43636363636363634,
+   "want": 0.436,
+   "pass_": true,
+   "source": "§25-3"
+  },
+  {
+   "name": "격자 실현 오차",
+   "got": 0.9767,
+   "want": 0.97,
+   "pass_": true,
+   "source": "§25-3"
+  },
+  {
+   "name": "축퇴",
+   "got": 2,
+   "want": 2.0,
+   "pass_": true,
+   "source": "§25-3"
+  },
+  {
+   "name": "준위 간격",
+   "got": 1.5,
+   "want": 1.5,
+   "pass_": true,
+   "source": "§25-3"
+  },
+  {
+   "name": "유동성 효율",
+   "got": 5.5,
+   "want": 5.5,
+   "pass_": true,
+   "source": "§16"
+  },
+  {
+   "name": "성공확률 p=1 워름0.10",
+   "got": 0.04736961513752855,
+   "want": 0.04737,
+   "pass_": true,
+   "source": "§24-3"
+  }
+ ]
 }
