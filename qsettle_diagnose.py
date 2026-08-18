@@ -599,9 +599,11 @@ def print_pace(pc, p2, cc):
                      format(int(round(r["n_crossover"])), ",")))
         f = cx.get("fit") or {}
         if f:
-            print("        적합 %s  (a=%.3g, b=%.3f, R2=%.3f)%s"
+            npts = f.get("n_points")
+            print("        적합 %s  (a=%.3g, b=%.3f, R2=%.3f%s)%s"
                   % (f.get("form", "?"), f.get("a", float("nan")),
                      f.get("b", float("nan")), f.get("r2", float("nan")),
+                     ", 점 %d개" % npts if npts else "",
                      "" if cx.get("fit_ok") else
                      "  ★R2 낮음 — 이 교차점은 신뢰 구간이 넓다"))
 
@@ -682,8 +684,9 @@ def main():
     ap.add_argument("--angles", default="ionq_shock_s30.json")
     ap.add_argument("--launch-result", default="ionq_launch_result.json",
                     help="기록된 클라우드 실행 결과 (읽기만 한다)")
-    ap.add_argument("--crossover", default="crossover_result.json",
-                    help="기록된 교차점 계산 결과 (읽기만 한다)")
+    ap.add_argument("--crossover", default="crossover_result_v2.json",
+                    help="기록된 교차점 계산 결과 (읽기만 한다). v2 는 예열"
+                         " 이상치를 제거한 판이다 — v1 은 R^2 0.178 이었다")
     ap.add_argument("--shot-seconds", type=float, default=SHOT_SECONDS,
                     help="샷 하나에 걸리는 시간. ★실측이 아니라 가정이다")
     ap.add_argument("--variant", default=None, help="생략하면 각도 파일의 최고 변형")
