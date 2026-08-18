@@ -1,66 +1,52 @@
-amazon-braket-default-simulator==1.39.6
-amazon-braket-schemas==1.31.0
-amazon-braket-sdk==1.124.0
-annotated-types==0.7.0
-antlr4-python3-runtime==4.13.2
-attrs==26.1.0
-auth0-python==3.24.1
-backoff==2.2.1
-backports.entry-points-selectable==1.3.0
-boltons==26.1.0
-boto3==1.43.53
-botocore==1.43.53
-certifi==2026.7.22
-cffi==2.1.0
-charset-normalizer==3.4.9
-cloudpickle==2.2.1
-contourpy==1.3.3
-cryptography==49.0.0
-cycler==0.12.1
-fonttools==4.63.0
-highspy==1.15.1
-idna==3.18
-jmespath==1.1.0
-jsonschema==4.26.0
-jsonschema-specifications==2025.9.1
-kiwisolver==1.5.0
-llvmlite==0.48.0
-matplotlib==3.11.1
-mpmath==1.3.0
-mypy_extensions==1.1.0
-nest-asyncio==1.6.0
-networkx==3.6.1
-numba==0.66.0
+# Q-settle 실행 환경 — 2026-08-18 실측 고정
+#
+# Python 3.11.15 (miniconda env: qsettle)
+# 아래 버전은 모든 측정을 실제로 낸 환경에서 그대로 뽑은 것이다.
+#
+# 설치:
+#   pip install -r requirements.txt
+#
+# ※ 직접 쓰는 패키지만 적었다. 전이 의존성까지 담은 전체 고정본은
+#   git 이력의 첫 커밋(e1dbfe4) 판 requirements.txt 에 있고,
+#   `pip freeze > requirements_freeze.txt` 로 언제든 다시 뽑을 수 있다.
+#   numpy·scipy 는 conda 로 설치돼 `pip freeze` 가 로컬 wheel 경로를
+#   찍으므로, 여기서는 실제 버전 번호로 적었다.
+
+# ── 토대 — qs_core / qs_bridge / qs_embed / qs_ionq / qs_layout 전부 ──────
 numpy==2.4.6
-openpulse==1.0.1
-openqasm3==1.0.1
-opt_einsum==3.4.0
-oqpy==0.3.10
-packaging==26.0
-pandas==3.0.3
-pasqal-cloud==0.22.0
-pillow==12.3.0
+scipy==1.17.1                 # MILP 정답지(HiGHS), L-BFGS-B 완화, COBYLA 각도 최적화
+
+# ── 데이터·그림 ──────────────────────────────────────────────────────────
+pandas==3.0.3                 # qs_data — 원장 CSV 조각내기
+matplotlib==3.11.1            # qs_figures
+
+# ── 파스칼 (중성원자, 아날로그) ──────────────────────────────────────────
+# qs_layout 은 격자 레이아웃·장비 사양을 읽는 데만 pulser 를 쓴다.
+# 진단 도구(qsettle_diagnose.py)는 클라우드에 접속하지 않는다.
 pulser==1.8.0
 pulser-core==1.8.0
-pulser-pasqal==0.23.0
 pulser-simulation==1.8.0
-pycparser==3.0
-pydantic==2.13.4
-pydantic_core==2.46.4
-PyJWT==2.13.0
-pyparsing==3.3.2
-python-dateutil==2.9.0.post0
-qutip==5.3.0
-referencing==0.37.0
-requests==2.34.2
-requests-mock==1.12.1
-rpds-py==2026.6.3
-s3transfer==0.19.1
-scipy==1.17.1
-six==1.17.0
-sympy==1.14.0
-tenacity==8.5.0
-typing-inspection==0.4.2
-typing_extensions==4.16.0
-tzdata==2026.3
-urllib3==2.7.0
+pulser-pasqal==0.23.0
+pasqal-cloud==0.22.0          # cloud1_pasqal.py — 실기 제출·조회
+
+# ── IonQ (게이트) ────────────────────────────────────────────────────────
+# ★ qiskit-ionq 1.1.1 은 Qiskit 2.x(BackendV2) 기반이라
+#   backend.configuration() 이 없다. operation_names / target 을 쓸 것.
+qiskit==2.5.1
+qiskit-ionq==1.1.1
+qiskit-aer==0.17.2            # 로컬 잡음 시뮬 (step3 ionq local.py)
+
+# ── Quandela (광자) ──────────────────────────────────────────────────────
+perceval-quandela==1.2.4
+python-dotenv==1.2.2          # qundela_v3.py — QUANDELA_TOKEN 을 .env 에서 읽는다
+
+# ── 옛 경로 (초기 스크립트가 아직 쓴다) ──────────────────────────────────
+# qs_ionq 의 상태벡터 엔진이 braket 로컬 시뮬레이터를 대체했으나,
+# Qsettle methods.py / qsettle_ion_method_new.py / TIME.py 등은 아직 이걸 쓴다.
+amazon-braket-sdk==1.124.0
+amazon-braket-default-simulator==1.39.6
+
+# ── 자격증명은 전부 환경변수에서 읽는다 (저장소에 키가 없다) ─────────────
+#   IONQ_API_KEY
+#   PASQAL_USER / PASQAL_PASS / PASQAL_PROJECT
+#   QUANDELA_TOKEN
