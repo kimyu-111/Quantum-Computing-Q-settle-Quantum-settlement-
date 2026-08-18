@@ -1,4 +1,4 @@
-# IONQ_LAUNCH_V1
+# IONQ_LAUNCH_V2
 # ionq_launch.py — 검증된 경로로 IonQ 에 제출한다.
 #
 # 왜 이 파일인가
@@ -39,6 +39,7 @@ ap.add_argument("--live", action="store_true")
 ap.add_argument("--confirm-usd", type=float, default=None)
 ap.add_argument("--seed-transpiler", type=int, default=42)
 ap.add_argument("--out", default="ionq_launch_result.json")
+ap.add_argument("--fetch", default=None, help="제출한 job id 로 결과만 회수·채점")
 args = ap.parse_args()
 
 def safe(x):
@@ -149,8 +150,21 @@ def judge(counts, tag):
     return dict(shots=tot, unique=len(counts), hits=hit,
                 success_prob=hit / tot, energy_score=es, min_energy=emin)
 
-from qiskit_ionq import IonQProvider
+from qiskit_ionq import IonQProvider, ErrorMitigation
 provider = IonQProvider(key)
+
+# --fetch 가 있으면 제출하지 않고 이미 낸 job 결과만 가져와 채점한다
+if args.fetch:
+    backend = provider.get_backend(args.backend)
+    job = backend.retrieve_job(args.fetch)
+    print("\n[회수] job %s / 상태 %s" % (args.fetch, job.status()))
+    counts = job.get_counts()
+    report["qpu_result"] = judge(counts, "qpu")
+    json.dump({k: int(v) for k, v in counts.items()},
+              open("ionq_qpu_counts_%s.json" % args.fetch[:8], "w"), indent=0)
+    json.dump(report, open(args.out, "w"), indent=1, default=str)
+    print("\n저장: %s" % args.out)
+    sys.exit(0)
 
 if args.target == "none":
     print("\n연결 확인만. 아무것도 제출하지 않았다.")
@@ -161,26 +175,29 @@ elif args.target == "sim":
     if args.noise:
         kw["noise_model"] = args.noise
     counts = backend.run(qc_t, **kw).get_counts()
+    report["noise"] = args.noise
     report["sim"] = judge(counts, "sim" + (("/" + args.noise) if args.noise else "/ideal"))
+    counts_path = args.out.replace(".json", "") + "_counts.json"
     json.dump({k: int(v) for k, v in counts.items()},
-              open("ionq_launch_counts.json", "w"), indent=0)
-    print("  counts 저장: ionq_launch_counts.json")
+              open(counts_path, "w"), indent=0)
+    print("  counts 저장: %s" % counts_path)
 else:
     print("\n[실기] 백엔드 %s / 샷 %d" % (args.backend, args.shots))
     if not args.live:
         print("  [중단] --live 가 있어야 제출한다.")
-        print("  비용 확인 후: --target qpu --live --confirm-usd <금액>")
+        print("  비용 확인 후: --target qpu --live --confirm-usd 금액")
         json.dump(report, open(args.out, "w"), indent=1, default=str)
         sys.exit(0)
     if args.confirm_usd is None:
         sys.exit("  [중단] --confirm-usd 로 예상 비용을 명시할 것")
     print("  확인 비용 $%.2f" % args.confirm_usd)
     backend = provider.get_backend(args.backend)
-    job = backend.run(qc_t, shots=args.shots)
+    job = backend.run(qc_t, shots=args.shots,
+                      error_mitigation=ErrorMitigation.NO_DEBIASING)
     jid = str(job.job_id())
     print("  제출 성공. job id = %s" % jid)
-    report["qpu"] = dict(job_id=jid, backend=args.backend,
-                         shots=args.shots, confirm_usd=args.confirm_usd)
+    report["qpu"] = dict(job_id=jid, backend=args.backend, shots=args.shots,
+                         confirm_usd=args.confirm_usd, debiasing=False)
 
 json.dump(report, open(args.out, "w"), indent=1, default=str)
 print("\n저장: %s" % args.out)
