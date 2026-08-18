@@ -1,0 +1,167 @@
+{
+ "instance": "shock_instance.json",
+ "qubits": 18,
+ "npay": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "reference": {
+  "best_settle": 11.0,
+  "e_best": -11.0,
+  "e_rand": 398.0,
+  "n_qubits": 18,
+  "npay": 8,
+  "exact": true,
+  "n_feasible": 6
+ },
+ "probe1": {
+  "gauge": {
+   "all_removed": true,
+   "before": 0.5233644859813084,
+   "after": 0.0,
+   "n_flips": 8,
+   "n_neg_left": 0
+  },
+  "lattice": {
+   "available": true,
+   "layout": "TriangularLatticeLayout(61, 5.0µm)",
+   "score": 0.7036515494362412,
+   "placed": {
+    "trap_ids": [
+     9,
+     20,
+     10,
+     31,
+     8,
+     14,
+     16,
+     21,
+     0,
+     3,
+     1,
+     29,
+     28,
+     42,
+     50,
+     32,
+     49,
+     58
+    ],
+    "cost_initial": 38.26126,
+    "cost_final": 11.57367,
+    "improvement": 26.68758,
+    "moves_accepted": 69,
+    "n_atoms": 18,
+    "n_traps": 61,
+    "filling": 0.2951,
+    "mode": "minimize(문제 인지 배치)",
+    "n_pairs": 55,
+    "typical_error_factor": 12.89,
+    "log_residual_std": 2.5561,
+    "rel_error_median": 0.9767,
+    "spurious_max_ratio": 0.037,
+    "note": "typical_error_factor 는 '결합 세기가 보통 몇 배쯤 틀리는가'. 1.0 이 완벽. spurious 는 결합이 없어야 할 쌍에 생긴 최대 결합비"
+   },
+   "n_couplings": 55,
+   "rel_error_median": 0.7037,
+   "rel_error_mean": 0.7205,
+   "frac_within_10pct": 0.0545,
+   "achievable": [
+    1.0,
+    0.03704,
+    0.01562,
+    0.00292,
+    0.00137
+   ]
+  },
+  "place": {
+   "ok": true,
+   "verdict": "ACCEPT",
+   "radius_ok": true,
+   "atoms_ok": true,
+   "min_pair_distance": 5.005,
+   "max_radius": 22.566734064198894,
+   "impossible_pairs": 0,
+   "embed_stress": 0.24220938305273151,
+   "rescale_factor": 2.2077139469359084,
+   "coupling_density": 0.35947712418300654
+  }
+ },
+ "probe2": {
+  "greedy": {
+   "greedy_settle": 0.0,
+   "best_settle": 11.0,
+   "hardness": 1.0
+  },
+  "quantum": {
+   "available": true,
+   "variant": "워름0.10",
+   "layers": 1,
+   "angle_seed": 26,
+   "angle_sim_score": 0.7832,
+   "warm_eps": 0.1,
+   "success_prob": 0.04736961513752855,
+   "random_prob": 7.62939453125e-06,
+   "lift": 6208.830195306142,
+   "energy_score": 0.7782503242888985,
+   "e_mean": 79.69561736584053
+  },
+  "recorded": {
+   "file": "ionq_launch_result.json",
+   "success_prob": 0.0355,
+   "energy_score": 0.7360944376528118,
+   "shots": 4000,
+   "hits": 142
+  }
+ },
+ "probe3": {
+  "degeneracy": 2,
+  "e_best": -11.0,
+  "level_gap": 1.5,
+  "n_levels": 1528,
+  "n_edges": 55,
+  "n_neg_edges": 24,
+  "neg_count_ratio": 0.43636363636363634,
+  "neg_weight_ratio": 0.5233644859813084
+ },
+ "pace": {
+  "grade": "B",
+  "grade_why": "게이지는 완전 제거, 격자 친화도 0.704 로 아날로그 손해",
+  "platforms": [
+   [
+    "파스칼(중성원자)",
+    "부적합",
+    "인코딩 등급 B"
+   ],
+   [
+    "IonQ(게이트)",
+    "가능",
+    "18큐빗 <= 36 / 게이지·규약 무관(등스펙트럼 변환)"
+   ],
+   [
+    "Quandela(광자)",
+    "부적합",
+    "결제 8건 vs 광자 상한 3 (투과율 5.77%)"
+   ],
+   [
+    "고전(MILP)",
+    "항상 가능",
+    "결제 8건 <= 전수 상한 22 — 정답지 확보"
+   ]
+  ],
+  "recommend": "IonQ(게이트)",
+  "run": {
+   "variant": "워름0.10",
+   "layers": 1,
+   "warm_eps": 0.1,
+   "backend": "ionq_qpu",
+   "shots": 423,
+   "pred_lo": 0.007105442270629282,
+   "pred_hi": 0.02131632681188785
+  },
+  "verdict": "채택",
+  "verdict_why": "무잡음 성공확률 4.74% >= 1.0%"
+ }
+}
