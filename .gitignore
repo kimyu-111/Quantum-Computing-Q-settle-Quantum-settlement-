@@ -29,3 +29,13 @@ x
 # OS
 Thumbs.db
 desktop.ini
+
+# 구 스테이징 (v11로 완전 대체)
+submission/
+submission_v2/
+submission_v5/
+
+# 제출 zip — v11(제출 원본)만 추적
+submission_v*.zip
+*.zip.bak
+!submission_v11.zip

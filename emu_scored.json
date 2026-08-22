@@ -1,0 +1,44 @@
+{
+  "FRIENDLY": {
+    "stage": "FRIENDLY",
+    "n": 9,
+    "samples": 2000,
+    "dropped": 0,
+    "e_best": -2.5,
+    "e_worst": 2031.0,
+    "span": 2033.5,
+    "s_rand": 0.685886,
+    "energy_score": 0.716768,
+    "lift": 0.098312,
+    "success_hits": 0,
+    "success_prob": 0.0,
+    "unfitness": 0.4073030988724824
+  },
+  "UNFRIENDLY": {
+    "stage": "UNFRIENDLY",
+    "n": 9,
+    "samples": 2000,
+    "dropped": 0,
+    "e_best": -2.5,
+    "e_worst": 755.0,
+    "span": 757.5,
+    "s_rand": 0.708581,
+    "energy_score": 0.665786,
+    "lift": -0.146848,
+    "success_hits": 0,
+    "success_prob": 0.0,
+    "unfitness": 0.8518257747181206
+  },
+  "delta_lift": {
+    "point": 0.24516,
+    "ci95": [
+      0.227726,
+      0.26309
+    ],
+    "boot_mean": 0.245306,
+    "B": 10000,
+    "seed": 20260822
+  },
+  "fisher_p": 1.0,
+  "main_verdict": "친화 우세 — 주 예측 지지"
+}

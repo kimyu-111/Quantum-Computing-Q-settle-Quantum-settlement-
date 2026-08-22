@@ -1,0 +1,12 @@
+﻿python.exe : C:\Users\kimyo\Desktop\qsettle\cloud1_pasqal.py:54: DeprecationWarning: This package is replaced by pasqal-cloud (https://pypi.org/project/pasqal-cloud/) and is going to be removed in the future.
+위치 C:\Users\kimyo\Desktop\qsettle\run_pasqal_0822.ps1:97 문자:5
++     & $py @full 2>&1 | Tee-Object -Variable captured
++     ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\kimyo\... in the future.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from pulser_pasqal import PasqalCloud, EmuMPSBackend, EmuFreeBackend
+============================================================================
+통제쌍 채점 v2 (lift + bootstrap) — pasqal_20260822_emu_pair.json [target=emu]
+============================================================================
+★FRIENDLY 에 counts 가 없다. --wait 없이 제출했다면 cloud1_fetch.py 로 먼저 회수할 것

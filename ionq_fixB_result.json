@@ -1,0 +1,50 @@
+{
+ "instance": "shock_eps0.json",
+ "qubits": 17,
+ "npay": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "e_best": 2.0,
+ "degeneracy": 1,
+ "span": 1396.5,
+ "circuit_structure": "no_warm",
+ "angles": {
+  "file": "ionq_eps0_angles_v3.json",
+  "variant": "꼬리평균",
+  "seed": 0,
+  "sim_score": 0.3719,
+  "raw": [
+   -10.542721875770756,
+   0.49411396297820415
+  ]
+ },
+ "circuit": {
+  "depth": 21,
+  "gates": 118,
+  "two_qubit": 50,
+  "ops": {
+   "rxx": 50,
+   "rz": 34,
+   "rx": 17,
+   "ry": 17,
+   "measure": 17
+  }
+ },
+ "shots": 1000,
+ "layers": 1,
+ "warm_eps": 0.1,
+ "seed_transpiler": 42,
+ "target": "qpu",
+ "qpu_result": {
+  "shots": 1000,
+  "unique": 979,
+  "hits": 1,
+  "success_prob": 0.001,
+  "energy_score": 0.3809139908256881,
+  "min_energy": 2.0
+ },
+ "target_note": "회수 시 'sim' 으로 기록되던 버그를 제출 전 정정 (인수인계 함정 2). 실제는 ionq_qpu.forte-1."
+}

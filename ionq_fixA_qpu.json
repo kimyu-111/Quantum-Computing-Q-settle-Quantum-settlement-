@@ -1,0 +1,48 @@
+{
+ "instance": "shock_instance.json",
+ "qubits": 18,
+ "npay": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "e_best": -11.0,
+ "degeneracy": 2,
+ "span": 1548.5,
+ "circuit_structure": "warm",
+ "angles": {
+  "file": "ionq_shock_s30.json",
+  "variant": "\uc6cc\ub9840.10",
+  "seed": 26,
+  "sim_score": 0.7832,
+  "raw": [
+   3.37669275423134,
+   -0.4014442990195523
+  ]
+ },
+ "circuit": {
+  "depth": 23,
+  "gates": 145,
+  "two_qubit": 55,
+  "ops": {
+   "rxx": 55,
+   "ry": 36,
+   "rz": 36,
+   "rx": 18,
+   "measure": 18
+  }
+ },
+ "shots": 1000,
+ "layers": 1,
+ "warm_eps": 0.1,
+ "seed_transpiler": 42,
+ "target": "qpu",
+ "qpu": {
+  "job_id": "01a02802-8e8b-75a9-94e5-0946abff1bcc",
+  "backend": "ionq_qpu.forte-1",
+  "shots": 1000,
+  "confirm_usd": 150.0,
+  "debiasing": false
+ }
+}

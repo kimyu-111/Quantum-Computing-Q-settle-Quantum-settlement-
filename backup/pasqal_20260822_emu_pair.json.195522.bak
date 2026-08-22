@@ -1,0 +1,110 @@
+{
+  "target": "emu",
+  "device": "FRESNEL_CAN1",
+  "stages": [
+    {
+      "stage": "FRIENDLY",
+      "expect": "ACCEPT",
+      "budget": 100,
+      "instance": {
+        "n_qubits": 9,
+        "n_payments": 5,
+        "n_banks": 5,
+        "seed": "friendly",
+        "concentration": NaN,
+        "source": "shock_friendly.json",
+        "weights": [
+          1.0,
+          0.0,
+          0.5
+        ],
+        "e_best": -2.5,
+        "degeneracy": 1,
+        "p_random": 0.001953125,
+        "friendliness": 0.4073030988724824,
+        "window": "09:00-12:00",
+        "stress_level": 70,
+        "gauge_flip": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "best_x_original": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "status": "SUBMITTED",
+      "batch": "53df1391-1fe1-4753-9823-8891e757e0ad",
+      "shots_used": 100,
+      "emu_shots_effective": 2000,
+      "matches_expectation": true
+    },
+    {
+      "stage": "UNFRIENDLY",
+      "expect": "ACCEPT",
+      "budget": 100,
+      "instance": {
+        "n_qubits": 9,
+        "n_payments": 5,
+        "n_banks": 5,
+        "seed": "unfriendly",
+        "concentration": NaN,
+        "source": "shock_unfriendly.json",
+        "weights": [
+          1.0,
+          0.0,
+          0.5
+        ],
+        "e_best": -2.5,
+        "degeneracy": 1,
+        "p_random": 0.001953125,
+        "friendliness": 0.8518257747181206,
+        "window": "09:00-12:00",
+        "stress_level": 70,
+        "gauge_flip": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "best_x_original": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "status": "SUBMITTED",
+      "batch": "d212eaab-eefe-4e29-9d74-f5252f7ae293",
+      "shots_used": 100,
+      "emu_shots_effective": 2000,
+      "matches_expectation": true
+    }
+  ],
+  "weights_module_default": [
+    1.0,
+    0.3,
+    0.0
+  ],
+  "planned_shots": 200,
+  "remaining_declared": null,
+  "run_utc": "2026-08-22T10:53:10Z",
+  "shots_used": 200,
+  "shots_remaining_by_total_budget": 300
+}

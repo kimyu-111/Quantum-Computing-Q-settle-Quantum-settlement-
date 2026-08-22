@@ -1,0 +1,49 @@
+{
+ "instance": "shock_instance.json",
+ "qubits": 18,
+ "npay": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "e_best": -11.0,
+ "degeneracy": 2,
+ "span": 1548.5,
+ "circuit_structure": "warm",
+ "angles": {
+  "file": "ionq_zero.json",
+  "variant": "워름0.10",
+  "seed": 0,
+  "sim_score": 0.0,
+  "raw": [
+   0.0,
+   0.0
+  ]
+ },
+ "circuit": {
+  "depth": 22,
+  "gates": 127,
+  "two_qubit": 55,
+  "ops": {
+   "rxx": 55,
+   "ry": 36,
+   "rz": 36,
+   "measure": 18
+  }
+ },
+ "shots": 1000,
+ "layers": 1,
+ "warm_eps": 0.1,
+ "seed_transpiler": 42,
+ "target": "qpu",
+ "qpu_result": {
+  "shots": 1000,
+  "unique": 671,
+  "hits": 34,
+  "success_prob": 0.034,
+  "energy_score": 0.639479217603912,
+  "min_energy": -11.0
+ },
+ "target_note": "회수 시 'sim' 으로 기록되던 버그를 제출 전 정정 (인수인계 함정 2). 실제는 ionq_qpu.forte-1."
+}

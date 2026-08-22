@@ -1,0 +1,48 @@
+{
+ "instance": "shock_stress70.json",
+ "qubits": 20,
+ "npay": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "e_best": -15.5,
+ "degeneracy": 1,
+ "span": 15839.0,
+ "angles": {
+  "file": "ionq_stress_local.json",
+  "variant": "\uc6cc\ub984+\uaf2c\ub9ac",
+  "seed": 1,
+  "sim_score": 0.7954,
+  "raw": [
+   5.9251678489679405,
+   2.693056715254441
+  ]
+ },
+ "circuit": {
+  "depth": 25,
+  "gates": 175,
+  "two_qubit": 75,
+  "ops": {
+   "rxx": 75,
+   "ry": 40,
+   "rz": 40,
+   "rx": 20,
+   "measure": 20
+  }
+ },
+ "shots": 1000,
+ "layers": 1,
+ "warm_eps": 0.1,
+ "seed_transpiler": 42,
+ "target": "sim",
+ "qpu_result": {
+  "shots": 1000,
+  "unique": 647,
+  "hits": 0,
+  "success_prob": 0.0,
+  "energy_score": 0.6167747474747475,
+  "min_energy": 24.5
+ }
+}

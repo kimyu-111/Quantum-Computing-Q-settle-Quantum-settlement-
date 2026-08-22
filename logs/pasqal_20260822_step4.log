@@ -1,0 +1,69 @@
+﻿python.exe : C:\Users\kimyo\Desktop\qsettle\cloud1_pasqal.py:54: DeprecationWarning: This package is replaced by pasqal-cloud (https://pypi.org/project/pasqal-cloud/) and is going to be removed in the future.
+위치 C:\Users\kimyo\Desktop\qsettle\run_pasqal_0822.ps1:97 문자:5
++     & $py @full 2>&1 | Tee-Object -Variable captured
++     ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\kimyo\... in the future.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from pulser_pasqal import PasqalCloud, EmuMPSBackend, EmuFreeBackend
+============================================================================
+Pasqal 클라우드 — 표 4-4 단계 실행 (격자 제약 반영판)
+============================================================================
+접속 중... (project e9212600-0399-4fde-8eb7-af6e65d3572e)
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+사용 가능한 장비 2개:
+  FRESNEL_CAN1     최대원자  100 / 최소간격 5um / 최대반경 46um
+  FRESNEL          최대원자  100 / 최소간격 5um / 최대반경 46um
+
+대상 장비: FRESNEL_CAN1 (최대원자 100 / 최소간격 5um / 최대반경 46um)
+제출 백엔드: QPU (실기)
+
+[샷 예산] 전체 500샷 중 이번 실행 계획:
+  FRIENDLY 100샷  (ACCEPT 예상)  격자 친화 (원장 기반 통제쌍 A)   [심사평1 - 원장 기반 · 친화도 상]
+  UNFRIENDLY 100샷  (ACCEPT 예상)  격자 비친화 (원장 기반 통제쌍 B)   [심사평1 - 원장 기반 · 친화도 하]
+  ── 합계 200샷 / 실행 후 잔여 300샷
+
+[잔여 대조] 계획 200샷 <= 잔여 200샷 — 통과 (실행 후 0샷 남음)
+
+[경고] 실기에 제출한다. 소모된 샷은 되돌릴 수 없다.
+  5초 후 시작... (중단하려면 Ctrl+C)
+  4초 후 시작... (중단하려면 Ctrl+C)
+  3초 후 시작... (중단하려면 Ctrl+C)
+  2초 후 시작... (중단하려면 Ctrl+C)
+  1초 후 시작... (중단하려면 Ctrl+C)
+                                                  
+
+────────────────────────────────────────────────────────────────────────────
+[FRIENDLY단계] 격자 친화 (원장 기반 통제쌍 A) — 예상 ACCEPT, 배정 100샷
+    문제: shock_friendly.json / 친화도 0.4073 / 정답지 -2.5 일치(축퇴 1) / 뒤집은 변수 5개 / 은행 5 / 결제 5 / 큐빗 9
+    배치: 반경 14.8um / 최소간격 5.0um / 결합밀도 0.44
+    격자: TriangularLatticeLayout(60, 5.0µm) / 채움 0.15
+    격자 대가(직접탐색): 결합 상대오차 중앙값 0.6412 / 원치않은 결합 0.0029
+    비교(단순스냅)   : 결합 상대오차 중앙값 0.9534 / 원치않은 결합 1.0
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+    제출 성공. batch=fa564fef-a047-4d7a-a269-cf4bd9a0e72a
+    -> 소모 샷 100 / 누적 100 / 잔여 400
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+    상위 5: [('011111111', 20), ('010111111', 11), ('111111101', 9), ('011110111', 5), ('011111110', 5)]
+
+────────────────────────────────────────────────────────────────────────────
+[UNFRIENDLY단계] 격자 비친화 (원장 기반 통제쌍 B) — 예상 ACCEPT, 배정 100샷
+    문제: shock_unfriendly.json / 친화도 0.8518 / 정답지 -2.5 일치(축퇴 1) / 뒤집은 변수 5개 / 은행 5 / 결제 5 / 큐빗 9
+    배치: 반경 13.2um / 최소간격 5.0um / 결합밀도 0.44
+    격자: TriangularLatticeLayout(60, 5.0µm) / 채움 0.15
+    격자 대가(직접탐색): 결합 상대오차 중앙값 0.8519 / 원치않은 결합 0.037
+    비교(단순스냅)   : 결합 상대오차 중앙값 0.9375 / 원치않은 결합 1.0
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+    제출 성공. batch=c3a4b9b4-e8ae-4f58-89f3-fcabe3738b3a
+    -> 소모 샷 100 / 누적 200 / 잔여 300
+<string>:26: DeprecationWarning: Defining the number of emulation trajectories via 'NoiseModel.runs' is deprecated since pulser v1.7. Please favour using 'EmulationConfig.n_trajectories' instead.
+    상위 5: [('011111111', 30), ('011101111', 14), ('010111111', 11), ('011110111', 5), ('011111110', 5)]
+
+============================================================================
+소모 샷 200 / 실제 잔여 0
+  FRIENDLY단계: SUBMITTED      예상 ACCEPT  [일치]
+  UNFRIENDLY단계: SUBMITTED      예상 ACCEPT  [일치]
+저장: pasqal_20260822_qpu_pair.json
+============================================================================

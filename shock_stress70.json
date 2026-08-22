@@ -1,0 +1,105 @@
+{
+  "csv": "ledger_stress70.csv",
+  "window": "13:00-16:00",
+  "weights": [
+    1.0,
+    0.0,
+    0.5
+  ],
+  "max_levels": 4,
+  "alpha": 0.15,
+  "n_qubits": 20,
+  "banks": [
+    "Bank_000",
+    "Bank_001",
+    "Bank_002",
+    "Bank_004",
+    "Bank_020"
+  ],
+  "payments": [
+    [
+      "Bank_001",
+      "Bank_000",
+      4,
+      1.0
+    ],
+    [
+      "Bank_020",
+      "Bank_002",
+      2,
+      1.0
+    ],
+    [
+      "Bank_001",
+      "Bank_004",
+      2,
+      3.0
+    ],
+    [
+      "Bank_002",
+      "Bank_004",
+      1,
+      3.0
+    ],
+    [
+      "Bank_002",
+      "Bank_004",
+      1,
+      1.0
+    ],
+    [
+      "Bank_004",
+      "Bank_001",
+      4,
+      1.0
+    ],
+    [
+      "Bank_000",
+      "Bank_001",
+      2,
+      3.0
+    ],
+    [
+      "Bank_000",
+      "Bank_002",
+      2,
+      1.0
+    ]
+  ],
+  "balances": {
+    "Bank_000": 1,
+    "Bank_001": 1,
+    "Bank_002": 0,
+    "Bank_004": 1,
+    "Bank_020": 0
+  },
+  "meta": {
+    "mode": "shock_csv",
+    "alpha": 0.15,
+    "max_levels": 4,
+    "backlog": [
+      2,
+      3,
+      6
+    ],
+    "backlog_weight": 3.0
+  },
+  "audit": {
+    "e_best": -15.5,
+    "k_opt": 7,
+    "single": 0,
+    "n_feasible": 4,
+    "violation": 0.0,
+    "best_x": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "note": "qs_core.slack_layout 패치 적용 상태에서 생성됨"
+}

@@ -23,6 +23,7 @@ PASS, FAIL = [], []
 def check(name, ok, detail=""):
     mark = "통과" if ok else "실패"
     print(f"  [{mark}] {name}" + (f" - {detail}" if detail else ""))
+    (PASS if ok else FAIL).append(name + (f" ({detail})" if detail else ""))
 
 
 # =============================================================

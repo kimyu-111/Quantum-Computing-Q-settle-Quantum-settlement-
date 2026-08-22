@@ -1,0 +1,49 @@
+{
+ "instance": "shock_instance.json",
+ "qubits": 18,
+ "npay": 8,
+ "weights": [
+  1.0,
+  0.0,
+  0.5
+ ],
+ "e_best": -11.0,
+ "degeneracy": 2,
+ "span": 1548.5,
+ "circuit_structure": "warm",
+ "angles": {
+  "file": "ionq_zero.json",
+  "variant": "\uc6cc\ub9840.10",
+  "seed": 0,
+  "sim_score": 0.0,
+  "raw": [
+   0.0,
+   0.0
+  ]
+ },
+ "circuit": {
+  "depth": 22,
+  "gates": 127,
+  "two_qubit": 55,
+  "ops": {
+   "rxx": 55,
+   "ry": 36,
+   "rz": 36,
+   "measure": 18
+  }
+ },
+ "shots": 1000,
+ "layers": 1,
+ "warm_eps": 0.1,
+ "seed_transpiler": 42,
+ "target": "sim",
+ "noise": "forte-1",
+ "sim": {
+  "shots": 1000,
+  "unique": 435,
+  "hits": 36,
+  "success_prob": 0.036,
+  "energy_score": 0.622838630806846,
+  "min_energy": -11.0
+ }
+}

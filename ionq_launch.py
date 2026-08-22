@@ -1,4 +1,4 @@
-# IONQ_LAUNCH_V2
+# IONQ_LAUNCH_V4
 # ionq_launch.py — 검증된 경로로 IonQ 에 제출한다.
 #
 # 왜 이 파일인가
@@ -25,6 +25,22 @@ import qs_core as C
 import qs_bridge as B
 import cloud2_ionq as CI          # qubo_to_ising / build_qaoa / energy_span 만 빌려 쓴다
 
+def slack_layout_fixed(inst):
+    """잔고 0 + 수취 0 은행도 제약을 받게 한다 (qsrun / gridlock_scan 과 동일).
+       이 패치가 없으면 반칙 답이 최적으로 계산된다 — 실측: 스트레스 20큐빗에서
+       e_best -18.0(위반량 2.0) vs 패치 후 -15.5(위반 0)."""
+    npay = len(inst.payments); n = npay; specs = []
+    for bank in inst.banks:
+        c = C.bank_coeffs(inst, bank); rhs = inst.balances[bank]
+        if sum(max(0.0, float(x)) for x in c) <= rhs:
+            continue
+        sw = C.slack_weights(c, rhs)
+        idxs = list(range(n, n + len(sw))); n += len(sw)
+        specs.append((bank, c, sw, idxs, sum(sw)))
+    return specs, npay, n
+
+
+C.slack_layout = slack_layout_fixed
 ap = argparse.ArgumentParser()
 ap.add_argument("--target", choices=["none", "sim", "qpu"], default="sim")
 ap.add_argument("--instance", default="shock_instance.json")
@@ -40,6 +56,10 @@ ap.add_argument("--confirm-usd", type=float, default=None)
 ap.add_argument("--seed-transpiler", type=int, default=42)
 ap.add_argument("--out", default="ionq_launch_result.json")
 ap.add_argument("--fetch", default=None, help="제출한 job id 로 결과만 회수·채점")
+ap.add_argument("--no-warm", action="store_true",
+                help="워름스타트를 끄고 표준 QAOA(|+> 초기 + RX 믹서)로 쏜다. "
+                     "비워름 변형(기본·꼬리평균·어닐링출발·사다리) 각도를 쓸 때 필수.")
+ap.add_argument("--debias", action="store_true", help="IonQ 디바이어싱을 켠다")
 args = ap.parse_args()
 
 def safe(x):
@@ -100,11 +120,28 @@ if not rows:
     sys.exit("  ★%s 에서 p=%d 각도를 못 찾음" % (args.angles, args.layers))
 best = max(rows, key=lambda x: x["energy_score"])
 a = np.asarray(best["angles"], float)
-h, J, off = CI.qubo_to_ising(Qg)
+# 규약 이중 적용 수정 (2026-08-18): cloud2_ionq.qubo_to_ising 은 첫 줄에서
+# sym_to_upper 를 적용하는데, Qg 는 이미 step 규약(비대각 한 번)이라
+# 결합이 2배가 된다. 대칭 규약으로 되돌려 넘긴다.
+# 검증: 기울기 1.0000 / 잔차 1e-12 / 최적해 보존 (평시·장애·eps0 전부)
+h, J, off = CI.qubo_to_ising(C.upper_to_sym(B._step_to_upper(Qg)))
 span = CI.energy_span(h, J)
 gam, bet = a[:args.layers] / max(span, 1e-12), a[args.layers:]
 c0 = np.asarray(C.relax_qubo(C.upper_to_sym(B._step_to_upper(Q_step)), const), float)
-c0 = np.where(flips, 1.0 - c0, c0)          # ★ 게이지 좌표로 이동 (재완화 금지)
+c0 = np.where(flips, 1.0 - c0, c0)
+# ---- 회로 구조 게이트 (2026-08-18 3차 사고) ----
+# 비워름 변형 각도를 워름 회로에 태우면 검증한 회로와 다른 것이 나간다.
+import qs_ionq as _QI
+_v = best.get("variant")
+if _v in _QI.VARIANTS:
+    _need_warm = _QI.VARIANTS[_v][2] is not None
+    if _need_warm == args.no_warm:
+        sys.exit("  ★회로 구조 불일치 — 변형 '%s' 는 %s 인데 회로는 %s 다.\n"
+                 "    %s" % (safe(_v),
+                             "워름" if _need_warm else "비워름",
+                             "비워름" if args.no_warm else "워름",
+                             "--no-warm 을 빼라" if _need_warm else "--no-warm 을 붙여라"))          # ★ 게이지 좌표로 이동 (재완화 금지)
+if args.no_warm: c0 = np.full(n, 0.5)
 th = 2 * np.arcsin(np.sqrt(np.clip(c0, args.warm_eps, 1 - args.warm_eps)))
 print("\n[각도] %s / 변형 %s / 시드 %s / 시뮬 점수 %.4f"
       % (args.angles, safe(best.get("variant")), best.get("seed"), best["energy_score"]))
@@ -125,6 +162,7 @@ print("  과금 근거: 1큐빗 게이트샷 %s / 2큐빗 %s"
 
 report = dict(instance=args.instance, qubits=n, npay=npay, weights=list(W),
               e_best=e_best, degeneracy=len(opt), span=span,
+                  circuit_structure=("no_warm" if args.no_warm else "warm"),
               angles=dict(file=args.angles, variant=best.get("variant"),
                           seed=best.get("seed"), sim_score=best["energy_score"],
                           raw=[float(v) for v in a]),
@@ -193,11 +231,12 @@ else:
     print("  확인 비용 $%.2f" % args.confirm_usd)
     backend = provider.get_backend(args.backend)
     job = backend.run(qc_t, shots=args.shots,
-                      error_mitigation=ErrorMitigation.NO_DEBIASING)
+                        error_mitigation=(ErrorMitigation.DEBIASING if args.debias
+                                    else ErrorMitigation.NO_DEBIASING))
     jid = str(job.job_id())
     print("  제출 성공. job id = %s" % jid)
     report["qpu"] = dict(job_id=jid, backend=args.backend, shots=args.shots,
-                         confirm_usd=args.confirm_usd, debiasing=False)
+                                confirm_usd=args.confirm_usd, debiasing=bool(args.debias))
 
 json.dump(report, open(args.out, "w"), indent=1, default=str)
 print("\n저장: %s" % args.out)

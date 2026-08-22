@@ -1,0 +1,35 @@
+﻿python.exe : C:\Users\kimyo\Desktop\qsettle\cloud1_pasqal.py:54: DeprecationWarning: This package is replaced by pasqal-cloud (https://pypi.org/project/pasqal-cloud/) and is going to be removed in the future.
+위치 C:\Users\kimyo\Desktop\qsettle\run_pasqal_0822.ps1:97 문자:5
++     & $py @full 2>&1 | Tee-Object -Variable captured
++     ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\kimyo\... in the future.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from pulser_pasqal import PasqalCloud, EmuMPSBackend, EmuFreeBackend
+============================================================================
+Pasqal 클라우드 — 표 4-4 단계 실행 (격자 제약 반영판)
+============================================================================
+
+[오프라인 점검] 장비: AnalogDevice (예시 — Fresnel 아님)
+  ※ 실측된 FRESNEL_CAN1 사양은 최대반경 46um 이다 (AnalogDevice 는 38um).
+    즉 여기서 '반경 초과로 거부'가 나온 문제도 실기에서는 통과할 수 있다.
+    최종 판정은 --target emu 리허설로 확인할 것.
+  최소간격 5um / 최대반경 38um / 최대원자 80
+
+  [FRIENDLY] 격자 친화 (원장 기반 통제쌍 A)
+      문제: shock_friendly.json / 친화도 0.4073 / 정답지 -2.5 일치(축퇴 1) / 뒤집은 변수 5개 / 큐빗 9 / 결제 5
+      판정: ACCEPT (예상 ACCEPT) [일치] — 반경 14.8um / 밀도 0.44
+           격자 대가: 결합오차 0.4074 / 잡결합 0.037   (단순스냅 대비: 0.9396 / 1.0)
+
+  [UNFRIENDLY] 격자 비친화 (원장 기반 통제쌍 B)
+      문제: shock_unfriendly.json / 친화도 0.8518 / 정답지 -2.5 일치(축퇴 1) / 뒤집은 변수 5개 / 큐빗 9 / 결제 5
+      판정: ACCEPT (예상 ACCEPT) [일치] — 반경 13.2um / 밀도 0.44
+           격자 대가: 결합오차 0.8519 / 잡결합 0.037   (단순스냅 대비: 0.9375 / 1.0)
+
+============================================================================
+오프라인 점검 요약 — 실기 전에 여기서 예상과 맞는지 확인한다
+  FRIENDLY단계: ACCEPT   (예상 ACCEPT)
+  UNFRIENDLY단계: ACCEPT   (예상 ACCEPT)
+불일치가 나오면 실기에서도 그럴 가능성이 크다. 기획서 4-4 는
+그 경우 'M(pi) 모형이 보수적이었다'로 보고하도록 이미 약속해 뒀다.
+============================================================================

@@ -1,0 +1,29 @@
+﻿python.exe : C:\Users\kimyo\Desktop\qsettle\cloud1_pasqal.py:54: DeprecationWarning: This package is replaced by pasqal-cloud (https://pypi.org/project/pasqal-cloud/) and is going to be removed in the future.
+위치 C:\Users\kimyo\Desktop\qsettle\run_pasqal_0822.ps1:97 문자:5
++     & $py @full 2>&1 | Tee-Object -Variable captured
++     ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\kimyo\... in the future.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from pulser_pasqal import PasqalCloud, EmuMPSBackend, EmuFreeBackend
+============================================================================
+통제쌍 채점 v2 (lift + bootstrap) — pasqal_20260822_qpu_pair.json [target=qpu]
+============================================================================
+
+[FRIENDLY] 격자 부적합도 0.4073 (낮을수록 격자 실현이 정확)
+    표본 100 (버려짐 0) / span 2033.5 / S_rand 0.6859
+    에너지점수 0.6849 -> lift -0.0032 / 성공 0회 (0.00%)
+
+[UNFRIENDLY] 격자 부적합도 0.8518 (낮을수록 격자 실현이 정확)
+    표본 100 (버려짐 0) / span 757.5 / S_rand 0.7086
+    에너지점수 0.6777 -> lift -0.1061 / 성공 0회 (0.00%)
+
+----------------------------------------------------------------------------
+주 지표  Δlift = lift(친화조건) - lift(비친화조건)
+  점추정 +0.1029 / bootstrap 95% CI [-0.0083, +0.2199]  (10000회 재표집)
+  판정: 구분 불가 (CI 가 0 포함) — 성공도 실패도 아님, 그대로 기록
+
+부 지표  성공확률 0/100 vs 0/100 — Fisher 양측 p = 1.0000
+
+부 지표  실기 lift / 에뮬 lift (에뮬이 분모, 사전 밴드 0.3~1.5)
+★FRIENDLY 에 counts 가 없다. --wait 없이 제출했다면 cloud1_fetch.py 로 먼저 회수할 것

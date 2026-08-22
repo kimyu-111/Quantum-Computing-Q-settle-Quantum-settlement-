@@ -1,0 +1,3542 @@
+{
+ "version": "v3.4",
+ "mode": "fixed_steps",
+ "ladder": [
+  2000,
+  3200,
+  5120
+ ],
+ "hardness_target": 0.55,
+ "dt": 1.5,
+ "success_target": 0.5,
+ "sat_floor": 1e-09,
+ "shortfall_q": [
+  0,
+  1,
+  2,
+  3,
+  5,
+  10
+ ],
+ "e_definition": "q양자 이내 (q=0 이 P0, q=1 이 P1)",
+ "results": [
+  {
+   "label": "p6-base",
+   "qubits": 14,
+   "npay": 6,
+   "hardness": 0.538,
+   "best_settle": 13.0,
+   "n_opt_states": 256,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.029424,
+   "P0_last": 0.021999,
+   "P0_delta": -0.00742,
+   "P1_first": 0.029424,
+   "P1_last": 0.021999,
+   "P1_delta": -0.00742,
+   "P0_nonmonotonic": true,
+   "P0_max_drop": 0.00742,
+   "channel_open": false,
+   "next_achievable_gap": 7.0,
+   "n_feasible_levels": 5,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.029424,
+     "P1": 0.029424,
+     "profile": {
+      "feasible_mass": 0.685871,
+      "cum": {
+       "0": 0.029424,
+       "1": 0.029424,
+       "2": 0.029424,
+       "3": 0.029424,
+       "5": 0.029424,
+       "10": 0.57213
+      },
+      "mean_shortfall": 9.2109,
+      "participation": 1041.09,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01807102,
+      "dE_quantiles": {
+       "0.1": 0.00193548,
+       "0.25": 0.0058651,
+       "0.5": 0.01214076,
+       "0.75": 0.02387097,
+       "0.9": 0.04064516
+      },
+      "dE_at_ground": 0.001319,
+      "level_rank_cum": {
+       "1": 0.001319,
+       "2": 0.007608,
+       "3": 0.009423,
+       "5": 0.022386,
+       "10": 0.060237,
+       "20": 0.173397
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.026316,
+     "P1": 0.026316,
+     "profile": {
+      "feasible_mass": 0.738653,
+      "cum": {
+       "0": 0.026316,
+       "1": 0.026316,
+       "2": 0.026316,
+       "3": 0.026316,
+       "5": 0.026316,
+       "10": 0.621377
+      },
+      "mean_shortfall": 9.2941,
+      "participation": 803.08,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01452244,
+      "dE_quantiles": {
+       "0.1": 0.00175953,
+       "0.25": 0.00527859,
+       "0.5": 0.01096774,
+       "0.75": 0.02029326,
+       "0.9": 0.03108504
+      },
+      "dE_at_ground": 0.001427,
+      "level_rank_cum": {
+       "1": 0.001427,
+       "2": 0.008982,
+       "3": 0.011283,
+       "5": 0.027881,
+       "10": 0.072847,
+       "20": 0.211362
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.021999,
+     "P1": 0.021999,
+     "profile": {
+      "feasible_mass": 0.783591,
+      "cum": {
+       "0": 0.021999,
+       "1": 0.021999,
+       "2": 0.021999,
+       "3": 0.021999,
+       "5": 0.021999,
+       "10": 0.666284
+      },
+      "mean_shortfall": 9.3746,
+      "participation": 623.59,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01170598,
+      "dE_quantiles": {
+       "0.1": 0.00175953,
+       "0.25": 0.0031085,
+       "0.5": 0.00662757,
+       "0.75": 0.01583578,
+       "0.9": 0.02914956
+      },
+      "dE_at_ground": 0.001451,
+      "level_rank_cum": {
+       "1": 0.001451,
+       "2": 0.010439,
+       "3": 0.013348,
+       "5": 0.03464,
+       "10": 0.087428,
+       "20": 0.256262
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 1,
+    "n_distinct_levels": 2320,
+    "classical_gap": 0.000410557185,
+    "hamming_to_excited": 3,
+    "spectral_width": 17050.0,
+    "levels_in_band": {
+     "0.001": 5,
+     "0.01": 42,
+     "0.05": 235
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 10.3,
+   "alpha": 0.25,
+   "n_pay_target": 6,
+   "slice_hardness": 0.5384615384615384,
+   "tag": "base"
+  },
+  {
+   "label": "p6-half",
+   "qubits": 13,
+   "npay": 6,
+   "hardness": 0.0,
+   "best_settle": 3.0,
+   "n_opt_states": 256,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.409029,
+   "P0_last": 0.49331,
+   "P0_delta": 0.08428,
+   "P1_first": 0.409029,
+   "P1_last": 0.49331,
+   "P1_delta": 0.08428,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": false,
+   "next_achievable_gap": 3.0,
+   "n_feasible_levels": 2,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.409029,
+     "P1": 0.409029,
+     "profile": {
+      "feasible_mass": 0.663873,
+      "cum": {
+       "0": 0.409029,
+       "1": 0.409029,
+       "2": 0.409029,
+       "3": 0.663873,
+       "5": 0.663873,
+       "10": 0.663873
+      },
+      "mean_shortfall": 1.1516,
+      "participation": 241.59,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01599416,
+      "dE_quantiles": {
+       "0.1": 0.00122399,
+       "0.25": 0.00489596,
+       "0.5": 0.01119951,
+       "0.75": 0.02099143,
+       "0.9": 0.03855569
+      },
+      "dE_at_ground": 0.02342,
+      "level_rank_cum": {
+       "1": 0.02342,
+       "2": 0.03134,
+       "3": 0.037303,
+       "5": 0.138475,
+       "10": 0.27451,
+       "20": 0.459387
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.454619,
+     "P1": 0.454619,
+     "profile": {
+      "feasible_mass": 0.730123,
+      "cum": {
+       "0": 0.454619,
+       "1": 0.454619,
+       "2": 0.454619,
+       "3": 0.730123,
+       "5": 0.730123,
+       "10": 0.730123
+      },
+      "mean_shortfall": 1.132,
+      "participation": 184.91,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01234717,
+      "dE_quantiles": {
+       "0.1": 0.00122399,
+       "0.25": 0.00263158,
+       "0.5": 0.00979192,
+       "0.75": 0.01609547,
+       "0.9": 0.03041616
+      },
+      "dE_at_ground": 0.02933,
+      "level_rank_cum": {
+       "1": 0.02933,
+       "2": 0.039281,
+       "3": 0.046477,
+       "5": 0.171315,
+       "10": 0.333811,
+       "20": 0.542138
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.49331,
+     "P1": 0.49331,
+     "profile": {
+      "feasible_mass": 0.784615,
+      "cum": {
+       "0": 0.49331,
+       "1": 0.49331,
+       "2": 0.49331,
+       "3": 0.784615,
+       "5": 0.784615,
+       "10": 0.784615
+      },
+      "mean_shortfall": 1.1138,
+      "participation": 145.89,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.00971405,
+      "dE_quantiles": {
+       "0.1": 0.00122399,
+       "0.25": 0.00244798,
+       "0.5": 0.00611995,
+       "0.75": 0.0124235,
+       "0.9": 0.02184823
+      },
+      "dE_at_ground": 0.036079,
+      "level_rank_cum": {
+       "1": 0.036079,
+       "2": 0.048457,
+       "3": 0.056911,
+       "5": 0.20836,
+       "10": 0.397398,
+       "20": 0.624135
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 3,
+    "n_distinct_levels": 1671,
+    "classical_gap": 0.000183598531,
+    "hamming_to_excited": 3,
+    "spectral_width": 16340.0,
+    "levels_in_band": {
+     "0.001": 2,
+     "0.01": 17,
+     "0.05": 137
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 5.0,
+   "alpha": 0.125,
+   "n_pay_target": 6,
+   "slice_hardness": 0.5384615384615384,
+   "tag": "half"
+  },
+  {
+   "label": "p8-base",
+   "qubits": 16,
+   "npay": 8,
+   "hardness": 0.538,
+   "best_settle": 13.0,
+   "n_opt_states": 256,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.012074,
+   "P0_last": 0.012786,
+   "P0_delta": 0.00071,
+   "P1_first": 0.03681,
+   "P1_last": 0.039059,
+   "P1_delta": 0.00225,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 12,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.012074,
+     "P1": 0.03681,
+     "profile": {
+      "feasible_mass": 0.660106,
+      "cum": {
+       "0": 0.012074,
+       "1": 0.03681,
+       "2": 0.03681,
+       "3": 0.066181,
+       "5": 0.205512,
+       "10": 0.582837
+      },
+      "mean_shortfall": 7.0293,
+      "participation": 4319.01,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01665593,
+      "dE_quantiles": {
+       "0.1": 0.0016073,
+       "0.25": 0.00534038,
+       "0.5": 0.01073262,
+       "0.75": 0.02120599,
+       "0.9": 0.03841966
+      },
+      "dE_at_ground": 0.000429,
+      "level_rank_cum": {
+       "1": 0.000429,
+       "2": 0.001298,
+       "3": 0.002567,
+       "5": 0.007321,
+       "10": 0.020916,
+       "20": 0.059169
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.012461,
+     "P1": 0.038007,
+     "profile": {
+      "feasible_mass": 0.709462,
+      "cum": {
+       "0": 0.012461,
+       "1": 0.038007,
+       "2": 0.038007,
+       "3": 0.06847,
+       "5": 0.219519,
+       "10": 0.626203
+      },
+      "mean_shortfall": 7.0537,
+      "participation": 3444.35,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01359522,
+      "dE_quantiles": {
+       "0.1": 0.0015036,
+       "0.25": 0.00451081,
+       "0.5": 0.0097475,
+       "0.75": 0.01809509,
+       "0.9": 0.03033131
+      },
+      "dE_at_ground": 0.000525,
+      "level_rank_cum": {
+       "1": 0.000525,
+       "2": 0.001593,
+       "3": 0.003137,
+       "5": 0.00898,
+       "10": 0.025606,
+       "20": 0.071455
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.012786,
+     "P1": 0.039059,
+     "profile": {
+      "feasible_mass": 0.753402,
+      "cum": {
+       "0": 0.012786,
+       "1": 0.039059,
+       "2": 0.039059,
+       "3": 0.070296,
+       "5": 0.232619,
+       "10": 0.665457
+      },
+      "mean_shortfall": 7.0661,
+      "participation": 2788.36,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01118918,
+      "dE_quantiles": {
+       "0.1": 0.00139991,
+       "0.25": 0.00419972,
+       "0.5": 0.00860683,
+       "0.75": 0.01415461,
+       "0.9": 0.02623529
+      },
+      "dE_at_ground": 0.000638,
+      "level_rank_cum": {
+       "1": 0.000638,
+       "2": 0.001941,
+       "3": 0.0038,
+       "5": 0.010938,
+       "10": 0.031152,
+       "20": 0.085624
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 1,
+    "n_distinct_levels": 4002,
+    "classical_gap": 5.1848395e-05,
+    "hamming_to_excited": 4,
+    "spectral_width": 19287.0,
+    "levels_in_band": {
+     "0.001": 13,
+     "0.01": 100,
+     "0.05": 383
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 91.9,
+   "alpha": 0.25,
+   "n_pay_target": 8,
+   "slice_hardness": 0.5384615384615384,
+   "tag": "base"
+  },
+  {
+   "label": "p8-half",
+   "qubits": 15,
+   "npay": 8,
+   "hardness": 0.143,
+   "best_settle": 7.0,
+   "n_opt_states": 256,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.061119,
+   "P0_last": 0.067806,
+   "P0_delta": 0.00669,
+   "P1_first": 0.143789,
+   "P1_last": 0.168061,
+   "P1_delta": 0.02427,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 6,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.061119,
+     "P1": 0.143789,
+     "profile": {
+      "feasible_mass": 0.476321,
+      "cum": {
+       "0": 0.061119,
+       "1": 0.143789,
+       "2": 0.18555,
+       "3": 0.18555,
+       "5": 0.401789,
+       "10": 0.476321
+      },
+      "mean_shortfall": 3.4296,
+      "participation": 1166.56,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01686347,
+      "dE_quantiles": {
+       "0.1": 0.00144998,
+       "0.25": 0.00531658,
+       "0.5": 0.01090167,
+       "0.75": 0.02164223,
+       "0.9": 0.03931046
+      },
+      "dE_at_ground": 0.003702,
+      "level_rank_cum": {
+       "1": 0.003702,
+       "2": 0.011221,
+       "3": 0.013132,
+       "5": 0.024355,
+       "10": 0.065094,
+       "20": 0.167528
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.064893,
+     "P1": 0.156449,
+     "profile": {
+      "feasible_mass": 0.536681,
+      "cum": {
+       "0": 0.064893,
+       "1": 0.156449,
+       "2": 0.202953,
+       "3": 0.202953,
+       "5": 0.450782,
+       "10": 0.536681
+      },
+      "mean_shortfall": 3.4884,
+      "participation": 882.96,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01343339,
+      "dE_quantiles": {
+       "0.1": 0.00128887,
+       "0.25": 0.00451104,
+       "0.5": 0.00988132,
+       "0.75": 0.01831266,
+       "0.9": 0.03093282
+      },
+      "dE_at_ground": 0.004628,
+      "level_rank_cum": {
+       "1": 0.004628,
+       "2": 0.014119,
+       "3": 0.016548,
+       "5": 0.030709,
+       "10": 0.081056,
+       "20": 0.207477
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.067806,
+     "P1": 0.168061,
+     "profile": {
+      "feasible_mass": 0.596877,
+      "cum": {
+       "0": 0.067806,
+       "1": 0.168061,
+       "2": 0.219555,
+       "3": 0.219555,
+       "5": 0.499016,
+       "10": 0.596877
+      },
+      "mean_shortfall": 3.5462,
+      "participation": 676.98,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01078124,
+      "dE_quantiles": {
+       "0.1": 0.00128887,
+       "0.25": 0.00252403,
+       "0.5": 0.00853875,
+       "0.75": 0.01417754,
+       "0.9": 0.0266903
+      },
+      "dE_at_ground": 0.005691,
+      "level_rank_cum": {
+       "1": 0.005691,
+       "2": 0.017532,
+       "3": 0.020598,
+       "5": 0.038265,
+       "10": 0.099594,
+       "20": 0.253342
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 2,
+    "n_distinct_levels": 3245,
+    "classical_gap": 5.3702809e-05,
+    "hamming_to_excited": 3,
+    "spectral_width": 18621.0,
+    "levels_in_band": {
+     "0.001": 6,
+     "0.01": 59,
+     "0.05": 281
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 29.5,
+   "alpha": 0.125,
+   "n_pay_target": 8,
+   "slice_hardness": 0.5384615384615384,
+   "tag": "half"
+  },
+  {
+   "label": "p10-base",
+   "qubits": 19,
+   "npay": 10,
+   "hardness": 0.533,
+   "best_settle": 30.0,
+   "n_opt_states": 512,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.001055,
+   "P0_last": 0.001103,
+   "P0_delta": 5e-05,
+   "P1_first": 0.003405,
+   "P1_last": 0.003646,
+   "P1_delta": 0.00024,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 30,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.001055,
+     "P1": 0.003405,
+     "profile": {
+      "feasible_mass": 0.598355,
+      "cum": {
+       "0": 0.001055,
+       "1": 0.003405,
+       "2": 0.006247,
+       "3": 0.012269,
+       "5": 0.028221,
+       "10": 0.147749
+      },
+      "mean_shortfall": 14.8429,
+      "participation": 58350.31,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.0186556,
+      "dE_quantiles": {
+       "0.1": 0.0027147,
+       "0.25": 0.00590847,
+       "0.5": 0.01293475,
+       "0.75": 0.02590144,
+       "0.9": 0.04202996
+      },
+      "dE_at_ground": 3.3e-05,
+      "level_rank_cum": {
+       "1": 3.3e-05,
+       "2": 0.000101,
+       "3": 0.000169,
+       "5": 0.000444,
+       "10": 0.002596,
+       "20": 0.008763
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.001077,
+     "P1": 0.003514,
+     "profile": {
+      "feasible_mass": 0.631518,
+      "cum": {
+       "0": 0.001077,
+       "1": 0.003514,
+       "2": 0.006483,
+       "3": 0.012777,
+       "5": 0.029542,
+       "10": 0.15584
+      },
+      "mean_shortfall": 14.8548,
+      "participation": 45880.94,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01531424,
+      "dE_quantiles": {
+       "0.1": 0.00178851,
+       "0.25": 0.00396027,
+       "0.5": 0.0111143,
+       "0.75": 0.02111079,
+       "0.9": 0.03401361
+      },
+      "dE_at_ground": 4e-05,
+      "level_rank_cum": {
+       "1": 4e-05,
+       "2": 0.000122,
+       "3": 0.000205,
+       "5": 0.000546,
+       "10": 0.003202,
+       "20": 0.010773
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.001103,
+     "P1": 0.003646,
+     "profile": {
+      "feasible_mass": 0.664485,
+      "cum": {
+       "0": 0.001103,
+       "1": 0.003646,
+       "2": 0.00676,
+       "3": 0.01339,
+       "5": 0.031057,
+       "10": 0.164831
+      },
+      "mean_shortfall": 14.8443,
+      "participation": 36449.84,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01260609,
+      "dE_quantiles": {
+       "0.1": 0.00162882,
+       "0.25": 0.00364089,
+       "0.5": 0.00871898,
+       "0.75": 0.01692696,
+       "0.9": 0.02890358
+      },
+      "dE_at_ground": 4.7e-05,
+      "level_rank_cum": {
+       "1": 4.7e-05,
+       "2": 0.000147,
+       "3": 0.000247,
+       "5": 0.000666,
+       "10": 0.003937,
+       "20": 0.013184
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 1,
+    "n_distinct_levels": 8877,
+    "classical_gap": 3.1937658e-05,
+    "hamming_to_excited": 4,
+    "spectral_width": 31311.0,
+    "levels_in_band": {
+     "0.001": 32,
+     "0.01": 236,
+     "0.05": 1011
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 2320.1,
+   "alpha": 0.25,
+   "n_pay_target": 10,
+   "slice_hardness": 0.5333333333333333,
+   "tag": "base"
+  },
+  {
+   "label": "p10-half",
+   "qubits": 19,
+   "npay": 10,
+   "hardness": 0.846,
+   "best_settle": 26.0,
+   "n_opt_states": 512,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.001856,
+   "P0_last": 0.001996,
+   "P0_delta": 0.00014,
+   "P1_first": 0.004331,
+   "P1_last": 0.004826,
+   "P1_delta": 0.0005,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 25,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.001856,
+     "P1": 0.004331,
+     "profile": {
+      "feasible_mass": 0.298331,
+      "cum": {
+       "0": 0.001856,
+       "1": 0.004331,
+       "2": 0.010053,
+       "3": 0.013448,
+       "5": 0.026683,
+       "10": 0.124348
+      },
+      "mean_shortfall": 12.4933,
+      "participation": 29234.27,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.0219484,
+      "dE_quantiles": {
+       "0.1": 0.00330393,
+       "0.25": 0.00700433,
+       "0.5": 0.01691611,
+       "0.75": 0.03026398,
+       "0.9": 0.04846863
+      },
+      "dE_at_ground": 9.9e-05,
+      "level_rank_cum": {
+       "1": 9.9e-05,
+       "2": 0.000198,
+       "3": 0.0004,
+       "5": 0.0007,
+       "10": 0.002992,
+       "20": 0.007191
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.001927,
+     "P1": 0.004576,
+     "profile": {
+      "feasible_mass": 0.335529,
+      "cum": {
+       "0": 0.001927,
+       "1": 0.004576,
+       "2": 0.010832,
+       "3": 0.014656,
+       "5": 0.029635,
+       "10": 0.137948
+      },
+      "mean_shortfall": 12.5567,
+      "participation": 20028.85,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01744102,
+      "dE_quantiles": {
+       "0.1": 0.0027753,
+       "0.25": 0.00607923,
+       "0.5": 0.01222453,
+       "0.75": 0.02451515,
+       "0.9": 0.03875508
+      },
+      "dE_at_ground": 0.000133,
+      "level_rank_cum": {
+       "1": 0.000133,
+       "2": 0.000269,
+       "3": 0.000545,
+       "5": 0.000954,
+       "10": 0.004088,
+       "20": 0.009804
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.001996,
+     "P1": 0.004826,
+     "profile": {
+      "feasible_mass": 0.375937,
+      "cum": {
+       "0": 0.001996,
+       "1": 0.004826,
+       "2": 0.011663,
+       "3": 0.015987,
+       "5": 0.032856,
+       "10": 0.152689
+      },
+      "mean_shortfall": 12.6107,
+      "participation": 13872.29,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01385649,
+      "dE_quantiles": {
+       "0.1": 0.001685,
+       "0.25": 0.0038656,
+       "0.5": 0.01070473,
+       "0.75": 0.01916278,
+       "0.9": 0.03251066
+      },
+      "dE_at_ground": 0.000176,
+      "level_rank_cum": {
+       "1": 0.000176,
+       "2": 0.000357,
+       "3": 0.000729,
+       "5": 0.001276,
+       "10": 0.005489,
+       "20": 0.013121
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 1,
+    "n_distinct_levels": 8486,
+    "classical_gap": 3.3039284e-05,
+    "hamming_to_excited": 3,
+    "spectral_width": 30267.0,
+    "levels_in_band": {
+     "0.001": 31,
+     "0.01": 217,
+     "0.05": 985
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 2086.2,
+   "alpha": 0.125,
+   "n_pay_target": 10,
+   "slice_hardness": 0.5333333333333333,
+   "tag": "half"
+  },
+  {
+   "label": "p12-base",
+   "qubits": 21,
+   "npay": 12,
+   "hardness": 0.571,
+   "best_settle": 28.0,
+   "n_opt_states": 2048,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.000877,
+   "P0_last": 0.000856,
+   "P0_delta": -2e-05,
+   "P1_first": 0.002207,
+   "P1_last": 0.002282,
+   "P1_delta": 7e-05,
+   "P0_nonmonotonic": true,
+   "P0_max_drop": 2e-05,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 29,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.000877,
+     "P1": 0.002207,
+     "profile": {
+      "feasible_mass": 0.606843,
+      "cum": {
+       "0": 0.000877,
+       "1": 0.002207,
+       "2": 0.0057,
+       "3": 0.009899,
+       "5": 0.027645,
+       "10": 0.162828
+      },
+      "mean_shortfall": 14.6122,
+      "participation": 266306.11,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01805027,
+      "dE_quantiles": {
+       "0.1": 0.00211591,
+       "0.25": 0.00609669,
+       "0.5": 0.01273132,
+       "0.75": 0.02499641,
+       "0.9": 0.03887534
+      },
+      "dE_at_ground": 2.8e-05,
+      "level_rank_cum": {
+       "1": 2.8e-05,
+       "2": 5.7e-05,
+       "3": 0.000158,
+       "5": 0.000464,
+       "10": 0.002537,
+       "20": 0.010393
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.000863,
+     "P1": 0.002236,
+     "profile": {
+      "feasible_mass": 0.645561,
+      "cum": {
+       "0": 0.000863,
+       "1": 0.002236,
+       "2": 0.005863,
+       "3": 0.010305,
+       "5": 0.029187,
+       "10": 0.173778
+      },
+      "mean_shortfall": 14.6115,
+      "participation": 209109.86,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01480436,
+      "dE_quantiles": {
+       "0.1": 0.00190073,
+       "0.25": 0.00416009,
+       "0.5": 0.00996988,
+       "0.75": 0.01925836,
+       "0.9": 0.03299383
+      },
+      "dE_at_ground": 3.4e-05,
+      "level_rank_cum": {
+       "1": 3.4e-05,
+       "2": 7e-05,
+       "3": 0.000195,
+       "5": 0.000574,
+       "10": 0.003145,
+       "20": 0.012866
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.000856,
+     "P1": 0.002282,
+     "profile": {
+      "feasible_mass": 0.683714,
+      "cum": {
+       "0": 0.000856,
+       "1": 0.002282,
+       "2": 0.006074,
+       "3": 0.010807,
+       "5": 0.03098,
+       "10": 0.185258
+      },
+      "mean_shortfall": 14.5993,
+      "participation": 165393.6,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01217843,
+      "dE_quantiles": {
+       "0.1": 0.00168555,
+       "0.25": 0.00390905,
+       "0.5": 0.00785397,
+       "0.75": 0.01818247,
+       "0.9": 0.02711232
+      },
+      "dE_at_ground": 4.2e-05,
+      "level_rank_cum": {
+       "1": 4.2e-05,
+       "2": 8.6e-05,
+       "3": 0.000239,
+       "5": 0.000709,
+       "10": 0.003891,
+       "20": 0.015834
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 4,
+    "n_distinct_levels": 7356,
+    "classical_gap": 3.586286e-05,
+    "hamming_to_excited": 3,
+    "spectral_width": 27884.0,
+    "levels_in_band": {
+     "0.001": 28,
+     "0.01": 213,
+     "0.05": 903
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 10500.8,
+   "alpha": 0.25,
+   "n_pay_target": 12,
+   "slice_hardness": 0.5714285714285714,
+   "tag": "base"
+  },
+  {
+   "label": "p12-half",
+   "qubits": 20,
+   "npay": 12,
+   "hardness": 0.792,
+   "best_settle": 24.0,
+   "n_opt_states": 512,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.001798,
+   "P0_last": 0.002261,
+   "P0_delta": 0.00046,
+   "P1_first": 0.004729,
+   "P1_last": 0.00599,
+   "P1_delta": 0.00126,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 25,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.001798,
+     "P1": 0.004729,
+     "profile": {
+      "feasible_mass": 0.288073,
+      "cum": {
+       "0": 0.001798,
+       "1": 0.004729,
+       "2": 0.007708,
+       "3": 0.016308,
+       "5": 0.043312,
+       "10": 0.150692
+      },
+      "mean_shortfall": 11.4525,
+      "participation": 67724.43,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.02105547,
+      "dE_quantiles": {
+       "0.1": 0.00334324,
+       "0.25": 0.00731798,
+       "0.5": 0.01523031,
+       "0.75": 0.02990342,
+       "0.9": 0.04784547
+      },
+      "dE_at_ground": 8e-05,
+      "level_rank_cum": {
+       "1": 8e-05,
+       "2": 0.000201,
+       "3": 0.000321,
+       "5": 0.000918,
+       "10": 0.004526,
+       "20": 0.008765
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.002008,
+     "P1": 0.005306,
+     "profile": {
+      "feasible_mass": 0.330769,
+      "cum": {
+       "0": 0.002008,
+       "1": 0.005306,
+       "2": 0.008672,
+       "3": 0.018408,
+       "5": 0.049231,
+       "10": 0.174167
+      },
+      "mean_shortfall": 11.4246,
+      "participation": 46931.95,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01672694,
+      "dE_quantiles": {
+       "0.1": 0.00208024,
+       "0.25": 0.00605498,
+       "0.5": 0.01281575,
+       "0.75": 0.02221397,
+       "0.9": 0.03755572
+      },
+      "dE_at_ground": 0.00011,
+      "level_rank_cum": {
+       "1": 0.00011,
+       "2": 0.000275,
+       "3": 0.00044,
+       "5": 0.001256,
+       "10": 0.006166,
+       "20": 0.011941
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.002261,
+     "P1": 0.00599,
+     "profile": {
+      "feasible_mass": 0.377853,
+      "cum": {
+       "0": 0.002261,
+       "1": 0.00599,
+       "2": 0.009819,
+       "3": 0.020862,
+       "5": 0.056132,
+       "10": 0.201214
+      },
+      "mean_shortfall": 11.3639,
+      "participation": 32753.15,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01325998,
+      "dE_quantiles": {
+       "0.1": 0.00170877,
+       "0.25": 0.00404903,
+       "0.5": 0.00988113,
+       "0.75": 0.01901932,
+       "0.9": 0.03005201
+      },
+      "dE_at_ground": 0.00015,
+      "level_rank_cum": {
+       "1": 0.00015,
+       "2": 0.000374,
+       "3": 0.000598,
+       "5": 0.001705,
+       "10": 0.008316,
+       "20": 0.016018
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 2,
+    "n_distinct_levels": 6979,
+    "classical_gap": 3.7147103e-05,
+    "hamming_to_excited": 3,
+    "spectral_width": 26920.0,
+    "levels_in_band": {
+     "0.001": 27,
+     "0.01": 195,
+     "0.05": 810
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 4707.5,
+   "alpha": 0.125,
+   "n_pay_target": 12,
+   "slice_hardness": 0.5714285714285714,
+   "tag": "half"
+  },
+  {
+   "label": "p14-base",
+   "qubits": 23,
+   "npay": 14,
+   "hardness": 0.562,
+   "best_settle": 32.0,
+   "n_opt_states": 18432,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.00215,
+   "P0_last": 0.002297,
+   "P0_delta": 0.00015,
+   "P1_first": 0.002601,
+   "P1_last": 0.002801,
+   "P1_delta": 0.0002,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 32,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.00215,
+     "P1": 0.002601,
+     "profile": {
+      "feasible_mass": 0.467759,
+      "cum": {
+       "0": 0.00215,
+       "1": 0.002601,
+       "2": 0.00404,
+       "3": 0.009023,
+       "5": 0.032611,
+       "10": 0.163005
+      },
+      "mean_shortfall": 13.5214,
+      "participation": 920064.21,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.018486,
+      "dE_quantiles": {
+       "0.1": 0.00247733,
+       "0.25": 0.00532626,
+       "0.5": 0.013006,
+       "0.75": 0.0254422,
+       "0.9": 0.04226329
+      },
+      "dE_at_ground": 8.8e-05,
+      "level_rank_cum": {
+       "1": 8.8e-05,
+       "2": 0.000103,
+       "3": 0.000147,
+       "5": 0.000604,
+       "10": 0.002618,
+       "20": 0.006893
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.002208,
+     "P1": 0.002682,
+     "profile": {
+      "feasible_mass": 0.507598,
+      "cum": {
+       "0": 0.002208,
+       "1": 0.002682,
+       "2": 0.004199,
+       "3": 0.009505,
+       "5": 0.034893,
+       "10": 0.177034
+      },
+      "mean_shortfall": 13.4759,
+      "participation": 688870.16,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.0151694,
+      "dE_quantiles": {
+       "0.1": 0.00215528,
+       "0.25": 0.00475648,
+       "0.5": 0.01020661,
+       "0.75": 0.02038845,
+       "0.9": 0.03374127
+      },
+      "dE_at_ground": 0.000114,
+      "level_rank_cum": {
+       "1": 0.000114,
+       "2": 0.000133,
+       "3": 0.00019,
+       "5": 0.00078,
+       "10": 0.003378,
+       "20": 0.008815
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.002297,
+     "P1": 0.002801,
+     "profile": {
+      "feasible_mass": 0.548665,
+      "cum": {
+       "0": 0.002297,
+       "1": 0.002801,
+       "2": 0.004426,
+       "3": 0.010139,
+       "5": 0.037783,
+       "10": 0.193295
+      },
+      "mean_shortfall": 13.3817,
+      "participation": 522118.52,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01269294,
+      "dE_quantiles": {
+       "0.1": 0.00138731,
+       "0.25": 0.0040876,
+       "0.5": 0.00869544,
+       "0.75": 0.01709359,
+       "0.9": 0.026557
+      },
+      "dE_at_ground": 0.000146,
+      "level_rank_cum": {
+       "1": 0.000146,
+       "2": 0.000171,
+       "3": 0.000244,
+       "5": 0.001,
+       "10": 0.004323,
+       "20": 0.011143
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 36,
+    "n_distinct_levels": 11818,
+    "classical_gap": 2.4773324e-05,
+    "hamming_to_excited": 3,
+    "spectral_width": 40366.0,
+    "levels_in_band": {
+     "0.001": 41,
+     "0.01": 333,
+     "0.05": 1368
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 41969.3,
+   "alpha": 0.25,
+   "n_pay_target": 14,
+   "slice_hardness": 0.5625,
+   "tag": "base"
+  },
+  {
+   "label": "p14-half",
+   "qubits": 23,
+   "npay": 14,
+   "hardness": 0.625,
+   "best_settle": 24.0,
+   "n_opt_states": 7168,
+   "mode": "fixed_steps",
+   "ladder": [
+    2000,
+    3200,
+    5120
+   ],
+   "stop_reason": "사다리 소진",
+   "P0_first": 0.003305,
+   "P0_last": 0.00421,
+   "P0_delta": 0.0009,
+   "P1_first": 0.018064,
+   "P1_last": 0.02353,
+   "P1_delta": 0.00547,
+   "P0_nonmonotonic": false,
+   "P0_max_drop": 0.0,
+   "channel_open": true,
+   "next_achievable_gap": 1.0,
+   "n_feasible_levels": 24,
+   "curve": [
+    {
+     "steps": 2000,
+     "P0": 0.003305,
+     "P1": 0.018064,
+     "profile": {
+      "feasible_mass": 0.211055,
+      "cum": {
+       "0": 0.003305,
+       "1": 0.018064,
+       "2": 0.034669,
+       "3": 0.046144,
+       "5": 0.084081,
+       "10": 0.16506
+      },
+      "mean_shortfall": 7.6387,
+      "participation": 485932.65,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.02280615,
+      "dE_quantiles": {
+       "0.1": 0.00294431,
+       "0.25": 0.00865526,
+       "0.5": 0.01814813,
+       "0.75": 0.03279354,
+       "0.9": 0.0497741
+      },
+      "dE_at_ground": 0.0001,
+      "level_rank_cum": {
+       "1": 0.0001,
+       "2": 0.000505,
+       "3": 0.000892,
+       "5": 0.001451,
+       "10": 0.003503,
+       "20": 0.005086
+      }
+     }
+    },
+    {
+     "steps": 3200,
+     "P0": 0.003735,
+     "P1": 0.020652,
+     "profile": {
+      "feasible_mass": 0.25058,
+      "cum": {
+       "0": 0.003735,
+       "1": 0.020652,
+       "2": 0.040127,
+       "3": 0.053558,
+       "5": 0.098182,
+       "10": 0.196813
+      },
+      "mean_shortfall": 7.6391,
+      "participation": 311525.72,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01796032,
+      "dE_quantiles": {
+       "0.1": 0.00258896,
+       "0.25": 0.00652317,
+       "0.5": 0.01327479,
+       "0.75": 0.02548353,
+       "0.9": 0.04050967
+      },
+      "dE_at_ground": 0.000145,
+      "level_rank_cum": {
+       "1": 0.000145,
+       "2": 0.000737,
+       "3": 0.001303,
+       "5": 0.002117,
+       "10": 0.005102,
+       "20": 0.007365
+      }
+     }
+    },
+    {
+     "steps": 5120,
+     "P0": 0.00421,
+     "P1": 0.02353,
+     "profile": {
+      "feasible_mass": 0.295021,
+      "cum": {
+       "0": 0.00421,
+       "1": 0.02353,
+       "2": 0.046303,
+       "3": 0.061925,
+       "5": 0.114191,
+       "10": 0.233422
+      },
+      "mean_shortfall": 7.6055,
+      "participation": 200633.92,
+      "participation_def": "1/sum(p^2) over ALL computational basis states",
+      "dE_mean": 0.01407215,
+      "dE_quantiles": {
+       "0.1": 0.00213209,
+       "0.25": 0.0047972,
+       "0.5": 0.01022895,
+       "0.75": 0.01916341,
+       "0.9": 0.03137215
+      },
+      "dE_at_ground": 0.000207,
+      "level_rank_cum": {
+       "1": 0.000207,
+       "2": 0.001054,
+       "3": 0.001865,
+       "5": 0.003028,
+       "10": 0.007283,
+       "20": 0.010423
+      }
+     }
+    }
+   ],
+   "fit_P0": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "fit_P1": {
+    "usable": 3,
+    "saturated": 0,
+    "verdict": "포화·부적합",
+    "valid": false
+   },
+   "classical_spectrum": {
+    "measured": true,
+    "ground_degeneracy": 14,
+    "n_distinct_levels": 11263,
+    "classical_gap": 2.5381999e-05,
+    "hamming_to_excited": 4,
+    "spectral_width": 39398.0,
+    "levels_in_band": {
+     "0.001": 40,
+     "0.01": 295,
+     "0.05": 1243
+    }
+   },
+   "manifold_crossing": {
+    "measured": false,
+    "reason": "--no-gap"
+   },
+   "seconds": 41666.9,
+   "alpha": 0.125,
+   "n_pay_target": 14,
+   "slice_hardness": 0.5625,
+   "tag": "half"
+  }
+ ],
+ "pairs": [
+  {
+   "base": {
+    "label": "p6-base",
+    "qubits": 14,
+    "npay": 6,
+    "hardness": 0.538,
+    "best_settle": 13.0,
+    "n_opt_states": 256,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.029424,
+    "P0_last": 0.021999,
+    "P0_delta": -0.00742,
+    "P1_first": 0.029424,
+    "P1_last": 0.021999,
+    "P1_delta": -0.00742,
+    "P0_nonmonotonic": true,
+    "P0_max_drop": 0.00742,
+    "channel_open": false,
+    "next_achievable_gap": 7.0,
+    "n_feasible_levels": 5,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.029424,
+      "P1": 0.029424,
+      "profile": {
+       "feasible_mass": 0.685871,
+       "cum": {
+        "0": 0.029424,
+        "1": 0.029424,
+        "2": 0.029424,
+        "3": 0.029424,
+        "5": 0.029424,
+        "10": 0.57213
+       },
+       "mean_shortfall": 9.2109,
+       "participation": 1041.09,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01807102,
+       "dE_quantiles": {
+        "0.1": 0.00193548,
+        "0.25": 0.0058651,
+        "0.5": 0.01214076,
+        "0.75": 0.02387097,
+        "0.9": 0.04064516
+       },
+       "dE_at_ground": 0.001319,
+       "level_rank_cum": {
+        "1": 0.001319,
+        "2": 0.007608,
+        "3": 0.009423,
+        "5": 0.022386,
+        "10": 0.060237,
+        "20": 0.173397
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.026316,
+      "P1": 0.026316,
+      "profile": {
+       "feasible_mass": 0.738653,
+       "cum": {
+        "0": 0.026316,
+        "1": 0.026316,
+        "2": 0.026316,
+        "3": 0.026316,
+        "5": 0.026316,
+        "10": 0.621377
+       },
+       "mean_shortfall": 9.2941,
+       "participation": 803.08,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01452244,
+       "dE_quantiles": {
+        "0.1": 0.00175953,
+        "0.25": 0.00527859,
+        "0.5": 0.01096774,
+        "0.75": 0.02029326,
+        "0.9": 0.03108504
+       },
+       "dE_at_ground": 0.001427,
+       "level_rank_cum": {
+        "1": 0.001427,
+        "2": 0.008982,
+        "3": 0.011283,
+        "5": 0.027881,
+        "10": 0.072847,
+        "20": 0.211362
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.021999,
+      "P1": 0.021999,
+      "profile": {
+       "feasible_mass": 0.783591,
+       "cum": {
+        "0": 0.021999,
+        "1": 0.021999,
+        "2": 0.021999,
+        "3": 0.021999,
+        "5": 0.021999,
+        "10": 0.666284
+       },
+       "mean_shortfall": 9.3746,
+       "participation": 623.59,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01170598,
+       "dE_quantiles": {
+        "0.1": 0.00175953,
+        "0.25": 0.0031085,
+        "0.5": 0.00662757,
+        "0.75": 0.01583578,
+        "0.9": 0.02914956
+       },
+       "dE_at_ground": 0.001451,
+       "level_rank_cum": {
+        "1": 0.001451,
+        "2": 0.010439,
+        "3": 0.013348,
+        "5": 0.03464,
+        "10": 0.087428,
+        "20": 0.256262
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 1,
+     "n_distinct_levels": 2320,
+     "classical_gap": 0.000410557185,
+     "hamming_to_excited": 3,
+     "spectral_width": 17050.0,
+     "levels_in_band": {
+      "0.001": 5,
+      "0.01": 42,
+      "0.05": 235
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 10.3,
+    "alpha": 0.25,
+    "n_pay_target": 6,
+    "slice_hardness": 0.5384615384615384,
+    "tag": "base"
+   },
+   "half": {
+    "label": "p6-half",
+    "qubits": 13,
+    "npay": 6,
+    "hardness": 0.0,
+    "best_settle": 3.0,
+    "n_opt_states": 256,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.409029,
+    "P0_last": 0.49331,
+    "P0_delta": 0.08428,
+    "P1_first": 0.409029,
+    "P1_last": 0.49331,
+    "P1_delta": 0.08428,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": false,
+    "next_achievable_gap": 3.0,
+    "n_feasible_levels": 2,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.409029,
+      "P1": 0.409029,
+      "profile": {
+       "feasible_mass": 0.663873,
+       "cum": {
+        "0": 0.409029,
+        "1": 0.409029,
+        "2": 0.409029,
+        "3": 0.663873,
+        "5": 0.663873,
+        "10": 0.663873
+       },
+       "mean_shortfall": 1.1516,
+       "participation": 241.59,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01599416,
+       "dE_quantiles": {
+        "0.1": 0.00122399,
+        "0.25": 0.00489596,
+        "0.5": 0.01119951,
+        "0.75": 0.02099143,
+        "0.9": 0.03855569
+       },
+       "dE_at_ground": 0.02342,
+       "level_rank_cum": {
+        "1": 0.02342,
+        "2": 0.03134,
+        "3": 0.037303,
+        "5": 0.138475,
+        "10": 0.27451,
+        "20": 0.459387
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.454619,
+      "P1": 0.454619,
+      "profile": {
+       "feasible_mass": 0.730123,
+       "cum": {
+        "0": 0.454619,
+        "1": 0.454619,
+        "2": 0.454619,
+        "3": 0.730123,
+        "5": 0.730123,
+        "10": 0.730123
+       },
+       "mean_shortfall": 1.132,
+       "participation": 184.91,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01234717,
+       "dE_quantiles": {
+        "0.1": 0.00122399,
+        "0.25": 0.00263158,
+        "0.5": 0.00979192,
+        "0.75": 0.01609547,
+        "0.9": 0.03041616
+       },
+       "dE_at_ground": 0.02933,
+       "level_rank_cum": {
+        "1": 0.02933,
+        "2": 0.039281,
+        "3": 0.046477,
+        "5": 0.171315,
+        "10": 0.333811,
+        "20": 0.542138
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.49331,
+      "P1": 0.49331,
+      "profile": {
+       "feasible_mass": 0.784615,
+       "cum": {
+        "0": 0.49331,
+        "1": 0.49331,
+        "2": 0.49331,
+        "3": 0.784615,
+        "5": 0.784615,
+        "10": 0.784615
+       },
+       "mean_shortfall": 1.1138,
+       "participation": 145.89,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.00971405,
+       "dE_quantiles": {
+        "0.1": 0.00122399,
+        "0.25": 0.00244798,
+        "0.5": 0.00611995,
+        "0.75": 0.0124235,
+        "0.9": 0.02184823
+       },
+       "dE_at_ground": 0.036079,
+       "level_rank_cum": {
+        "1": 0.036079,
+        "2": 0.048457,
+        "3": 0.056911,
+        "5": 0.20836,
+        "10": 0.397398,
+        "20": 0.624135
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 3,
+     "n_distinct_levels": 1671,
+     "classical_gap": 0.000183598531,
+     "hamming_to_excited": 3,
+     "spectral_width": 16340.0,
+     "levels_in_band": {
+      "0.001": 2,
+      "0.01": 17,
+      "0.05": 137
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 5.0,
+    "alpha": 0.125,
+    "n_pay_target": 6,
+    "slice_hardness": 0.5384615384615384,
+    "tag": "half"
+   },
+   "same_qubits": false
+  },
+  {
+   "base": {
+    "label": "p8-base",
+    "qubits": 16,
+    "npay": 8,
+    "hardness": 0.538,
+    "best_settle": 13.0,
+    "n_opt_states": 256,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.012074,
+    "P0_last": 0.012786,
+    "P0_delta": 0.00071,
+    "P1_first": 0.03681,
+    "P1_last": 0.039059,
+    "P1_delta": 0.00225,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 12,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.012074,
+      "P1": 0.03681,
+      "profile": {
+       "feasible_mass": 0.660106,
+       "cum": {
+        "0": 0.012074,
+        "1": 0.03681,
+        "2": 0.03681,
+        "3": 0.066181,
+        "5": 0.205512,
+        "10": 0.582837
+       },
+       "mean_shortfall": 7.0293,
+       "participation": 4319.01,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01665593,
+       "dE_quantiles": {
+        "0.1": 0.0016073,
+        "0.25": 0.00534038,
+        "0.5": 0.01073262,
+        "0.75": 0.02120599,
+        "0.9": 0.03841966
+       },
+       "dE_at_ground": 0.000429,
+       "level_rank_cum": {
+        "1": 0.000429,
+        "2": 0.001298,
+        "3": 0.002567,
+        "5": 0.007321,
+        "10": 0.020916,
+        "20": 0.059169
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.012461,
+      "P1": 0.038007,
+      "profile": {
+       "feasible_mass": 0.709462,
+       "cum": {
+        "0": 0.012461,
+        "1": 0.038007,
+        "2": 0.038007,
+        "3": 0.06847,
+        "5": 0.219519,
+        "10": 0.626203
+       },
+       "mean_shortfall": 7.0537,
+       "participation": 3444.35,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01359522,
+       "dE_quantiles": {
+        "0.1": 0.0015036,
+        "0.25": 0.00451081,
+        "0.5": 0.0097475,
+        "0.75": 0.01809509,
+        "0.9": 0.03033131
+       },
+       "dE_at_ground": 0.000525,
+       "level_rank_cum": {
+        "1": 0.000525,
+        "2": 0.001593,
+        "3": 0.003137,
+        "5": 0.00898,
+        "10": 0.025606,
+        "20": 0.071455
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.012786,
+      "P1": 0.039059,
+      "profile": {
+       "feasible_mass": 0.753402,
+       "cum": {
+        "0": 0.012786,
+        "1": 0.039059,
+        "2": 0.039059,
+        "3": 0.070296,
+        "5": 0.232619,
+        "10": 0.665457
+       },
+       "mean_shortfall": 7.0661,
+       "participation": 2788.36,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01118918,
+       "dE_quantiles": {
+        "0.1": 0.00139991,
+        "0.25": 0.00419972,
+        "0.5": 0.00860683,
+        "0.75": 0.01415461,
+        "0.9": 0.02623529
+       },
+       "dE_at_ground": 0.000638,
+       "level_rank_cum": {
+        "1": 0.000638,
+        "2": 0.001941,
+        "3": 0.0038,
+        "5": 0.010938,
+        "10": 0.031152,
+        "20": 0.085624
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 1,
+     "n_distinct_levels": 4002,
+     "classical_gap": 5.1848395e-05,
+     "hamming_to_excited": 4,
+     "spectral_width": 19287.0,
+     "levels_in_band": {
+      "0.001": 13,
+      "0.01": 100,
+      "0.05": 383
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 91.9,
+    "alpha": 0.25,
+    "n_pay_target": 8,
+    "slice_hardness": 0.5384615384615384,
+    "tag": "base"
+   },
+   "half": {
+    "label": "p8-half",
+    "qubits": 15,
+    "npay": 8,
+    "hardness": 0.143,
+    "best_settle": 7.0,
+    "n_opt_states": 256,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.061119,
+    "P0_last": 0.067806,
+    "P0_delta": 0.00669,
+    "P1_first": 0.143789,
+    "P1_last": 0.168061,
+    "P1_delta": 0.02427,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 6,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.061119,
+      "P1": 0.143789,
+      "profile": {
+       "feasible_mass": 0.476321,
+       "cum": {
+        "0": 0.061119,
+        "1": 0.143789,
+        "2": 0.18555,
+        "3": 0.18555,
+        "5": 0.401789,
+        "10": 0.476321
+       },
+       "mean_shortfall": 3.4296,
+       "participation": 1166.56,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01686347,
+       "dE_quantiles": {
+        "0.1": 0.00144998,
+        "0.25": 0.00531658,
+        "0.5": 0.01090167,
+        "0.75": 0.02164223,
+        "0.9": 0.03931046
+       },
+       "dE_at_ground": 0.003702,
+       "level_rank_cum": {
+        "1": 0.003702,
+        "2": 0.011221,
+        "3": 0.013132,
+        "5": 0.024355,
+        "10": 0.065094,
+        "20": 0.167528
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.064893,
+      "P1": 0.156449,
+      "profile": {
+       "feasible_mass": 0.536681,
+       "cum": {
+        "0": 0.064893,
+        "1": 0.156449,
+        "2": 0.202953,
+        "3": 0.202953,
+        "5": 0.450782,
+        "10": 0.536681
+       },
+       "mean_shortfall": 3.4884,
+       "participation": 882.96,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01343339,
+       "dE_quantiles": {
+        "0.1": 0.00128887,
+        "0.25": 0.00451104,
+        "0.5": 0.00988132,
+        "0.75": 0.01831266,
+        "0.9": 0.03093282
+       },
+       "dE_at_ground": 0.004628,
+       "level_rank_cum": {
+        "1": 0.004628,
+        "2": 0.014119,
+        "3": 0.016548,
+        "5": 0.030709,
+        "10": 0.081056,
+        "20": 0.207477
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.067806,
+      "P1": 0.168061,
+      "profile": {
+       "feasible_mass": 0.596877,
+       "cum": {
+        "0": 0.067806,
+        "1": 0.168061,
+        "2": 0.219555,
+        "3": 0.219555,
+        "5": 0.499016,
+        "10": 0.596877
+       },
+       "mean_shortfall": 3.5462,
+       "participation": 676.98,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01078124,
+       "dE_quantiles": {
+        "0.1": 0.00128887,
+        "0.25": 0.00252403,
+        "0.5": 0.00853875,
+        "0.75": 0.01417754,
+        "0.9": 0.0266903
+       },
+       "dE_at_ground": 0.005691,
+       "level_rank_cum": {
+        "1": 0.005691,
+        "2": 0.017532,
+        "3": 0.020598,
+        "5": 0.038265,
+        "10": 0.099594,
+        "20": 0.253342
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 2,
+     "n_distinct_levels": 3245,
+     "classical_gap": 5.3702809e-05,
+     "hamming_to_excited": 3,
+     "spectral_width": 18621.0,
+     "levels_in_band": {
+      "0.001": 6,
+      "0.01": 59,
+      "0.05": 281
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 29.5,
+    "alpha": 0.125,
+    "n_pay_target": 8,
+    "slice_hardness": 0.5384615384615384,
+    "tag": "half"
+   },
+   "same_qubits": false
+  },
+  {
+   "base": {
+    "label": "p10-base",
+    "qubits": 19,
+    "npay": 10,
+    "hardness": 0.533,
+    "best_settle": 30.0,
+    "n_opt_states": 512,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.001055,
+    "P0_last": 0.001103,
+    "P0_delta": 5e-05,
+    "P1_first": 0.003405,
+    "P1_last": 0.003646,
+    "P1_delta": 0.00024,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 30,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.001055,
+      "P1": 0.003405,
+      "profile": {
+       "feasible_mass": 0.598355,
+       "cum": {
+        "0": 0.001055,
+        "1": 0.003405,
+        "2": 0.006247,
+        "3": 0.012269,
+        "5": 0.028221,
+        "10": 0.147749
+       },
+       "mean_shortfall": 14.8429,
+       "participation": 58350.31,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.0186556,
+       "dE_quantiles": {
+        "0.1": 0.0027147,
+        "0.25": 0.00590847,
+        "0.5": 0.01293475,
+        "0.75": 0.02590144,
+        "0.9": 0.04202996
+       },
+       "dE_at_ground": 3.3e-05,
+       "level_rank_cum": {
+        "1": 3.3e-05,
+        "2": 0.000101,
+        "3": 0.000169,
+        "5": 0.000444,
+        "10": 0.002596,
+        "20": 0.008763
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.001077,
+      "P1": 0.003514,
+      "profile": {
+       "feasible_mass": 0.631518,
+       "cum": {
+        "0": 0.001077,
+        "1": 0.003514,
+        "2": 0.006483,
+        "3": 0.012777,
+        "5": 0.029542,
+        "10": 0.15584
+       },
+       "mean_shortfall": 14.8548,
+       "participation": 45880.94,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01531424,
+       "dE_quantiles": {
+        "0.1": 0.00178851,
+        "0.25": 0.00396027,
+        "0.5": 0.0111143,
+        "0.75": 0.02111079,
+        "0.9": 0.03401361
+       },
+       "dE_at_ground": 4e-05,
+       "level_rank_cum": {
+        "1": 4e-05,
+        "2": 0.000122,
+        "3": 0.000205,
+        "5": 0.000546,
+        "10": 0.003202,
+        "20": 0.010773
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.001103,
+      "P1": 0.003646,
+      "profile": {
+       "feasible_mass": 0.664485,
+       "cum": {
+        "0": 0.001103,
+        "1": 0.003646,
+        "2": 0.00676,
+        "3": 0.01339,
+        "5": 0.031057,
+        "10": 0.164831
+       },
+       "mean_shortfall": 14.8443,
+       "participation": 36449.84,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01260609,
+       "dE_quantiles": {
+        "0.1": 0.00162882,
+        "0.25": 0.00364089,
+        "0.5": 0.00871898,
+        "0.75": 0.01692696,
+        "0.9": 0.02890358
+       },
+       "dE_at_ground": 4.7e-05,
+       "level_rank_cum": {
+        "1": 4.7e-05,
+        "2": 0.000147,
+        "3": 0.000247,
+        "5": 0.000666,
+        "10": 0.003937,
+        "20": 0.013184
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 1,
+     "n_distinct_levels": 8877,
+     "classical_gap": 3.1937658e-05,
+     "hamming_to_excited": 4,
+     "spectral_width": 31311.0,
+     "levels_in_band": {
+      "0.001": 32,
+      "0.01": 236,
+      "0.05": 1011
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 2320.1,
+    "alpha": 0.25,
+    "n_pay_target": 10,
+    "slice_hardness": 0.5333333333333333,
+    "tag": "base"
+   },
+   "half": {
+    "label": "p10-half",
+    "qubits": 19,
+    "npay": 10,
+    "hardness": 0.846,
+    "best_settle": 26.0,
+    "n_opt_states": 512,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.001856,
+    "P0_last": 0.001996,
+    "P0_delta": 0.00014,
+    "P1_first": 0.004331,
+    "P1_last": 0.004826,
+    "P1_delta": 0.0005,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 25,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.001856,
+      "P1": 0.004331,
+      "profile": {
+       "feasible_mass": 0.298331,
+       "cum": {
+        "0": 0.001856,
+        "1": 0.004331,
+        "2": 0.010053,
+        "3": 0.013448,
+        "5": 0.026683,
+        "10": 0.124348
+       },
+       "mean_shortfall": 12.4933,
+       "participation": 29234.27,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.0219484,
+       "dE_quantiles": {
+        "0.1": 0.00330393,
+        "0.25": 0.00700433,
+        "0.5": 0.01691611,
+        "0.75": 0.03026398,
+        "0.9": 0.04846863
+       },
+       "dE_at_ground": 9.9e-05,
+       "level_rank_cum": {
+        "1": 9.9e-05,
+        "2": 0.000198,
+        "3": 0.0004,
+        "5": 0.0007,
+        "10": 0.002992,
+        "20": 0.007191
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.001927,
+      "P1": 0.004576,
+      "profile": {
+       "feasible_mass": 0.335529,
+       "cum": {
+        "0": 0.001927,
+        "1": 0.004576,
+        "2": 0.010832,
+        "3": 0.014656,
+        "5": 0.029635,
+        "10": 0.137948
+       },
+       "mean_shortfall": 12.5567,
+       "participation": 20028.85,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01744102,
+       "dE_quantiles": {
+        "0.1": 0.0027753,
+        "0.25": 0.00607923,
+        "0.5": 0.01222453,
+        "0.75": 0.02451515,
+        "0.9": 0.03875508
+       },
+       "dE_at_ground": 0.000133,
+       "level_rank_cum": {
+        "1": 0.000133,
+        "2": 0.000269,
+        "3": 0.000545,
+        "5": 0.000954,
+        "10": 0.004088,
+        "20": 0.009804
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.001996,
+      "P1": 0.004826,
+      "profile": {
+       "feasible_mass": 0.375937,
+       "cum": {
+        "0": 0.001996,
+        "1": 0.004826,
+        "2": 0.011663,
+        "3": 0.015987,
+        "5": 0.032856,
+        "10": 0.152689
+       },
+       "mean_shortfall": 12.6107,
+       "participation": 13872.29,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01385649,
+       "dE_quantiles": {
+        "0.1": 0.001685,
+        "0.25": 0.0038656,
+        "0.5": 0.01070473,
+        "0.75": 0.01916278,
+        "0.9": 0.03251066
+       },
+       "dE_at_ground": 0.000176,
+       "level_rank_cum": {
+        "1": 0.000176,
+        "2": 0.000357,
+        "3": 0.000729,
+        "5": 0.001276,
+        "10": 0.005489,
+        "20": 0.013121
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 1,
+     "n_distinct_levels": 8486,
+     "classical_gap": 3.3039284e-05,
+     "hamming_to_excited": 3,
+     "spectral_width": 30267.0,
+     "levels_in_band": {
+      "0.001": 31,
+      "0.01": 217,
+      "0.05": 985
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 2086.2,
+    "alpha": 0.125,
+    "n_pay_target": 10,
+    "slice_hardness": 0.5333333333333333,
+    "tag": "half"
+   },
+   "same_qubits": true
+  },
+  {
+   "base": {
+    "label": "p12-base",
+    "qubits": 21,
+    "npay": 12,
+    "hardness": 0.571,
+    "best_settle": 28.0,
+    "n_opt_states": 2048,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.000877,
+    "P0_last": 0.000856,
+    "P0_delta": -2e-05,
+    "P1_first": 0.002207,
+    "P1_last": 0.002282,
+    "P1_delta": 7e-05,
+    "P0_nonmonotonic": true,
+    "P0_max_drop": 2e-05,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 29,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.000877,
+      "P1": 0.002207,
+      "profile": {
+       "feasible_mass": 0.606843,
+       "cum": {
+        "0": 0.000877,
+        "1": 0.002207,
+        "2": 0.0057,
+        "3": 0.009899,
+        "5": 0.027645,
+        "10": 0.162828
+       },
+       "mean_shortfall": 14.6122,
+       "participation": 266306.11,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01805027,
+       "dE_quantiles": {
+        "0.1": 0.00211591,
+        "0.25": 0.00609669,
+        "0.5": 0.01273132,
+        "0.75": 0.02499641,
+        "0.9": 0.03887534
+       },
+       "dE_at_ground": 2.8e-05,
+       "level_rank_cum": {
+        "1": 2.8e-05,
+        "2": 5.7e-05,
+        "3": 0.000158,
+        "5": 0.000464,
+        "10": 0.002537,
+        "20": 0.010393
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.000863,
+      "P1": 0.002236,
+      "profile": {
+       "feasible_mass": 0.645561,
+       "cum": {
+        "0": 0.000863,
+        "1": 0.002236,
+        "2": 0.005863,
+        "3": 0.010305,
+        "5": 0.029187,
+        "10": 0.173778
+       },
+       "mean_shortfall": 14.6115,
+       "participation": 209109.86,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01480436,
+       "dE_quantiles": {
+        "0.1": 0.00190073,
+        "0.25": 0.00416009,
+        "0.5": 0.00996988,
+        "0.75": 0.01925836,
+        "0.9": 0.03299383
+       },
+       "dE_at_ground": 3.4e-05,
+       "level_rank_cum": {
+        "1": 3.4e-05,
+        "2": 7e-05,
+        "3": 0.000195,
+        "5": 0.000574,
+        "10": 0.003145,
+        "20": 0.012866
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.000856,
+      "P1": 0.002282,
+      "profile": {
+       "feasible_mass": 0.683714,
+       "cum": {
+        "0": 0.000856,
+        "1": 0.002282,
+        "2": 0.006074,
+        "3": 0.010807,
+        "5": 0.03098,
+        "10": 0.185258
+       },
+       "mean_shortfall": 14.5993,
+       "participation": 165393.6,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01217843,
+       "dE_quantiles": {
+        "0.1": 0.00168555,
+        "0.25": 0.00390905,
+        "0.5": 0.00785397,
+        "0.75": 0.01818247,
+        "0.9": 0.02711232
+       },
+       "dE_at_ground": 4.2e-05,
+       "level_rank_cum": {
+        "1": 4.2e-05,
+        "2": 8.6e-05,
+        "3": 0.000239,
+        "5": 0.000709,
+        "10": 0.003891,
+        "20": 0.015834
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 4,
+     "n_distinct_levels": 7356,
+     "classical_gap": 3.586286e-05,
+     "hamming_to_excited": 3,
+     "spectral_width": 27884.0,
+     "levels_in_band": {
+      "0.001": 28,
+      "0.01": 213,
+      "0.05": 903
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 10500.8,
+    "alpha": 0.25,
+    "n_pay_target": 12,
+    "slice_hardness": 0.5714285714285714,
+    "tag": "base"
+   },
+   "half": {
+    "label": "p12-half",
+    "qubits": 20,
+    "npay": 12,
+    "hardness": 0.792,
+    "best_settle": 24.0,
+    "n_opt_states": 512,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.001798,
+    "P0_last": 0.002261,
+    "P0_delta": 0.00046,
+    "P1_first": 0.004729,
+    "P1_last": 0.00599,
+    "P1_delta": 0.00126,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 25,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.001798,
+      "P1": 0.004729,
+      "profile": {
+       "feasible_mass": 0.288073,
+       "cum": {
+        "0": 0.001798,
+        "1": 0.004729,
+        "2": 0.007708,
+        "3": 0.016308,
+        "5": 0.043312,
+        "10": 0.150692
+       },
+       "mean_shortfall": 11.4525,
+       "participation": 67724.43,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.02105547,
+       "dE_quantiles": {
+        "0.1": 0.00334324,
+        "0.25": 0.00731798,
+        "0.5": 0.01523031,
+        "0.75": 0.02990342,
+        "0.9": 0.04784547
+       },
+       "dE_at_ground": 8e-05,
+       "level_rank_cum": {
+        "1": 8e-05,
+        "2": 0.000201,
+        "3": 0.000321,
+        "5": 0.000918,
+        "10": 0.004526,
+        "20": 0.008765
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.002008,
+      "P1": 0.005306,
+      "profile": {
+       "feasible_mass": 0.330769,
+       "cum": {
+        "0": 0.002008,
+        "1": 0.005306,
+        "2": 0.008672,
+        "3": 0.018408,
+        "5": 0.049231,
+        "10": 0.174167
+       },
+       "mean_shortfall": 11.4246,
+       "participation": 46931.95,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01672694,
+       "dE_quantiles": {
+        "0.1": 0.00208024,
+        "0.25": 0.00605498,
+        "0.5": 0.01281575,
+        "0.75": 0.02221397,
+        "0.9": 0.03755572
+       },
+       "dE_at_ground": 0.00011,
+       "level_rank_cum": {
+        "1": 0.00011,
+        "2": 0.000275,
+        "3": 0.00044,
+        "5": 0.001256,
+        "10": 0.006166,
+        "20": 0.011941
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.002261,
+      "P1": 0.00599,
+      "profile": {
+       "feasible_mass": 0.377853,
+       "cum": {
+        "0": 0.002261,
+        "1": 0.00599,
+        "2": 0.009819,
+        "3": 0.020862,
+        "5": 0.056132,
+        "10": 0.201214
+       },
+       "mean_shortfall": 11.3639,
+       "participation": 32753.15,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01325998,
+       "dE_quantiles": {
+        "0.1": 0.00170877,
+        "0.25": 0.00404903,
+        "0.5": 0.00988113,
+        "0.75": 0.01901932,
+        "0.9": 0.03005201
+       },
+       "dE_at_ground": 0.00015,
+       "level_rank_cum": {
+        "1": 0.00015,
+        "2": 0.000374,
+        "3": 0.000598,
+        "5": 0.001705,
+        "10": 0.008316,
+        "20": 0.016018
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 2,
+     "n_distinct_levels": 6979,
+     "classical_gap": 3.7147103e-05,
+     "hamming_to_excited": 3,
+     "spectral_width": 26920.0,
+     "levels_in_band": {
+      "0.001": 27,
+      "0.01": 195,
+      "0.05": 810
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 4707.5,
+    "alpha": 0.125,
+    "n_pay_target": 12,
+    "slice_hardness": 0.5714285714285714,
+    "tag": "half"
+   },
+   "same_qubits": false
+  },
+  {
+   "base": {
+    "label": "p14-base",
+    "qubits": 23,
+    "npay": 14,
+    "hardness": 0.562,
+    "best_settle": 32.0,
+    "n_opt_states": 18432,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.00215,
+    "P0_last": 0.002297,
+    "P0_delta": 0.00015,
+    "P1_first": 0.002601,
+    "P1_last": 0.002801,
+    "P1_delta": 0.0002,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 32,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.00215,
+      "P1": 0.002601,
+      "profile": {
+       "feasible_mass": 0.467759,
+       "cum": {
+        "0": 0.00215,
+        "1": 0.002601,
+        "2": 0.00404,
+        "3": 0.009023,
+        "5": 0.032611,
+        "10": 0.163005
+       },
+       "mean_shortfall": 13.5214,
+       "participation": 920064.21,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.018486,
+       "dE_quantiles": {
+        "0.1": 0.00247733,
+        "0.25": 0.00532626,
+        "0.5": 0.013006,
+        "0.75": 0.0254422,
+        "0.9": 0.04226329
+       },
+       "dE_at_ground": 8.8e-05,
+       "level_rank_cum": {
+        "1": 8.8e-05,
+        "2": 0.000103,
+        "3": 0.000147,
+        "5": 0.000604,
+        "10": 0.002618,
+        "20": 0.006893
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.002208,
+      "P1": 0.002682,
+      "profile": {
+       "feasible_mass": 0.507598,
+       "cum": {
+        "0": 0.002208,
+        "1": 0.002682,
+        "2": 0.004199,
+        "3": 0.009505,
+        "5": 0.034893,
+        "10": 0.177034
+       },
+       "mean_shortfall": 13.4759,
+       "participation": 688870.16,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.0151694,
+       "dE_quantiles": {
+        "0.1": 0.00215528,
+        "0.25": 0.00475648,
+        "0.5": 0.01020661,
+        "0.75": 0.02038845,
+        "0.9": 0.03374127
+       },
+       "dE_at_ground": 0.000114,
+       "level_rank_cum": {
+        "1": 0.000114,
+        "2": 0.000133,
+        "3": 0.00019,
+        "5": 0.00078,
+        "10": 0.003378,
+        "20": 0.008815
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.002297,
+      "P1": 0.002801,
+      "profile": {
+       "feasible_mass": 0.548665,
+       "cum": {
+        "0": 0.002297,
+        "1": 0.002801,
+        "2": 0.004426,
+        "3": 0.010139,
+        "5": 0.037783,
+        "10": 0.193295
+       },
+       "mean_shortfall": 13.3817,
+       "participation": 522118.52,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01269294,
+       "dE_quantiles": {
+        "0.1": 0.00138731,
+        "0.25": 0.0040876,
+        "0.5": 0.00869544,
+        "0.75": 0.01709359,
+        "0.9": 0.026557
+       },
+       "dE_at_ground": 0.000146,
+       "level_rank_cum": {
+        "1": 0.000146,
+        "2": 0.000171,
+        "3": 0.000244,
+        "5": 0.001,
+        "10": 0.004323,
+        "20": 0.011143
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 36,
+     "n_distinct_levels": 11818,
+     "classical_gap": 2.4773324e-05,
+     "hamming_to_excited": 3,
+     "spectral_width": 40366.0,
+     "levels_in_band": {
+      "0.001": 41,
+      "0.01": 333,
+      "0.05": 1368
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 41969.3,
+    "alpha": 0.25,
+    "n_pay_target": 14,
+    "slice_hardness": 0.5625,
+    "tag": "base"
+   },
+   "half": {
+    "label": "p14-half",
+    "qubits": 23,
+    "npay": 14,
+    "hardness": 0.625,
+    "best_settle": 24.0,
+    "n_opt_states": 7168,
+    "mode": "fixed_steps",
+    "ladder": [
+     2000,
+     3200,
+     5120
+    ],
+    "stop_reason": "사다리 소진",
+    "P0_first": 0.003305,
+    "P0_last": 0.00421,
+    "P0_delta": 0.0009,
+    "P1_first": 0.018064,
+    "P1_last": 0.02353,
+    "P1_delta": 0.00547,
+    "P0_nonmonotonic": false,
+    "P0_max_drop": 0.0,
+    "channel_open": true,
+    "next_achievable_gap": 1.0,
+    "n_feasible_levels": 24,
+    "curve": [
+     {
+      "steps": 2000,
+      "P0": 0.003305,
+      "P1": 0.018064,
+      "profile": {
+       "feasible_mass": 0.211055,
+       "cum": {
+        "0": 0.003305,
+        "1": 0.018064,
+        "2": 0.034669,
+        "3": 0.046144,
+        "5": 0.084081,
+        "10": 0.16506
+       },
+       "mean_shortfall": 7.6387,
+       "participation": 485932.65,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.02280615,
+       "dE_quantiles": {
+        "0.1": 0.00294431,
+        "0.25": 0.00865526,
+        "0.5": 0.01814813,
+        "0.75": 0.03279354,
+        "0.9": 0.0497741
+       },
+       "dE_at_ground": 0.0001,
+       "level_rank_cum": {
+        "1": 0.0001,
+        "2": 0.000505,
+        "3": 0.000892,
+        "5": 0.001451,
+        "10": 0.003503,
+        "20": 0.005086
+       }
+      }
+     },
+     {
+      "steps": 3200,
+      "P0": 0.003735,
+      "P1": 0.020652,
+      "profile": {
+       "feasible_mass": 0.25058,
+       "cum": {
+        "0": 0.003735,
+        "1": 0.020652,
+        "2": 0.040127,
+        "3": 0.053558,
+        "5": 0.098182,
+        "10": 0.196813
+       },
+       "mean_shortfall": 7.6391,
+       "participation": 311525.72,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01796032,
+       "dE_quantiles": {
+        "0.1": 0.00258896,
+        "0.25": 0.00652317,
+        "0.5": 0.01327479,
+        "0.75": 0.02548353,
+        "0.9": 0.04050967
+       },
+       "dE_at_ground": 0.000145,
+       "level_rank_cum": {
+        "1": 0.000145,
+        "2": 0.000737,
+        "3": 0.001303,
+        "5": 0.002117,
+        "10": 0.005102,
+        "20": 0.007365
+       }
+      }
+     },
+     {
+      "steps": 5120,
+      "P0": 0.00421,
+      "P1": 0.02353,
+      "profile": {
+       "feasible_mass": 0.295021,
+       "cum": {
+        "0": 0.00421,
+        "1": 0.02353,
+        "2": 0.046303,
+        "3": 0.061925,
+        "5": 0.114191,
+        "10": 0.233422
+       },
+       "mean_shortfall": 7.6055,
+       "participation": 200633.92,
+       "participation_def": "1/sum(p^2) over ALL computational basis states",
+       "dE_mean": 0.01407215,
+       "dE_quantiles": {
+        "0.1": 0.00213209,
+        "0.25": 0.0047972,
+        "0.5": 0.01022895,
+        "0.75": 0.01916341,
+        "0.9": 0.03137215
+       },
+       "dE_at_ground": 0.000207,
+       "level_rank_cum": {
+        "1": 0.000207,
+        "2": 0.001054,
+        "3": 0.001865,
+        "5": 0.003028,
+        "10": 0.007283,
+        "20": 0.010423
+       }
+      }
+     }
+    ],
+    "fit_P0": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "fit_P1": {
+     "usable": 3,
+     "saturated": 0,
+     "verdict": "포화·부적합",
+     "valid": false
+    },
+    "classical_spectrum": {
+     "measured": true,
+     "ground_degeneracy": 14,
+     "n_distinct_levels": 11263,
+     "classical_gap": 2.5381999e-05,
+     "hamming_to_excited": 4,
+     "spectral_width": 39398.0,
+     "levels_in_band": {
+      "0.001": 40,
+      "0.01": 295,
+      "0.05": 1243
+     }
+    },
+    "manifold_crossing": {
+     "measured": false,
+     "reason": "--no-gap"
+    },
+    "seconds": 41666.9,
+    "alpha": 0.125,
+    "n_pay_target": 14,
+    "slice_hardness": 0.5625,
+    "tag": "half"
+   },
+   "same_qubits": true
+  }
+ ],
+ "q1": null,
+ "q1_direct": {
+  "n_points": 5,
+  "n_range": [
+   14,
+   23
+  ],
+  "instances": [
+   {
+    "label": "p6-base",
+    "qubits": 14,
+    "npay": 6,
+    "hardness": 0.538,
+    "P0_last": 0.021999,
+    "P1_last": 0.021999,
+    "n_opt": 256
+   },
+   {
+    "label": "p8-base",
+    "qubits": 16,
+    "npay": 8,
+    "hardness": 0.538,
+    "P0_last": 0.012786,
+    "P1_last": 0.039059,
+    "n_opt": 256
+   },
+   {
+    "label": "p10-base",
+    "qubits": 19,
+    "npay": 10,
+    "hardness": 0.533,
+    "P0_last": 0.001103,
+    "P1_last": 0.003646,
+    "n_opt": 512
+   },
+   {
+    "label": "p12-base",
+    "qubits": 21,
+    "npay": 12,
+    "hardness": 0.571,
+    "P0_last": 0.000856,
+    "P1_last": 0.002282,
+    "n_opt": 2048
+   },
+   {
+    "label": "p14-base",
+    "qubits": 23,
+    "npay": 14,
+    "hardness": 0.562,
+    "P0_last": 0.002297,
+    "P1_last": 0.002801,
+    "n_opt": 18432
+   }
+  ],
+  "hardness_spread": [
+   0.533,
+   0.571
+  ],
+  "P0_last": {
+   "log_slope_per_qubit": -0.3293081077872276,
+   "r2": 0.6749899465800631,
+   "halving_qubits": 2.104859140023972
+  },
+  "P1_last": {
+   "log_slope_per_qubit": -0.3142538077680364,
+   "r2": 0.7747429078622645,
+   "halving_qubits": 2.2056922252843014
+  }
+ },
+ "q2": {
+  "rows": [
+   {
+    "npt": 6,
+    "counted": false,
+    "reason": "기본 적합 부적격 / 절반 적합 부적격 / 절반 난이도 0"
+   },
+   {
+    "npt": 8,
+    "counted": false,
+    "reason": "기본 적합 부적격 / 절반 적합 부적격"
+   },
+   {
+    "npt": 10,
+    "counted": false,
+    "reason": "기본 적합 부적격 / 절반 적합 부적격"
+   },
+   {
+    "npt": 12,
+    "counted": false,
+    "reason": "기본 적합 부적격 / 절반 적합 부적격"
+   },
+   {
+    "npt": 14,
+    "counted": false,
+    "reason": "기본 적합 부적격 / 절반 적합 부적격"
+   }
+  ],
+  "wins": 0,
+  "valid": 0,
+  "verdict": "표본 없음"
+ }
+}
