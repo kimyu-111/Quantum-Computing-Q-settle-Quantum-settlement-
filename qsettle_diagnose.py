@@ -655,7 +655,7 @@ def print_check_table(rows):
     print("[자가검사] 알려진 값과 항목별 대조 (출처: 인수인계 부록)")
     for name, got, want, state, src in rows:
         if state is None:
-            g, mark = "측정 없음  ", "SKIP"
+            g, mark = "없음      ", "SKIP"   # 한글2자(폭4)+공백6 = 폭10, %-10.5g 와 정렬
         else:
             g, mark = "%-10.5g" % float(got), ("PASS" if state else "★FAIL")
         print("  %-22s 측정 %s 기대 %-8.5g %-6s %s"
