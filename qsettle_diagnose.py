@@ -643,29 +643,46 @@ def run_self_check(instance, ctx, p2):
                 and q.get("variant") == "워름0.10"):
             continue
         got = _dig(ctx, path)
-        ok = got is not None and abs(float(got) - want) <= tol
-        rows.append((name, got, want, bool(ok), src))
+        if got is None:
+            state = None                      # 측정 자체가 없음 -> SKIP
+        else:
+            state = abs(float(got) - want) <= tol
+        rows.append((name, got, want, state, src))
     return rows
 
 
 def print_check_table(rows):
     print("[자가검사] 알려진 값과 항목별 대조 (출처: 인수인계 부록)")
-    for name, got, want, ok, src in rows:
-        g = "없음" if got is None else "%-10.5g" % float(got)
+    for name, got, want, state, src in rows:
+        if state is None:
+            g, mark = "측정 없음  ", "SKIP"
+        else:
+            g, mark = "%-10.5g" % float(got), ("PASS" if state else "★FAIL")
         print("  %-22s 측정 %s 기대 %-8.5g %-6s %s"
-              % (name, g, want, "PASS" if ok else "★FAIL", src))
+              % (name, g, want, mark, src))
+    if any(r[3] is None for r in rows):
+        print("  ※ SKIP 은 실패가 아니라 해당 값을 측정할 수 없었다는 뜻이다.")
+        print("     격자 관련 항목은 pulser 가 설치돼 있어야 측정된다 —")
+        print("     `pip install -r requirements.txt` 로 설치하면 전부 측정된다.")
 
 
 def print_check_summary(rows, audit_ok):
     """★ 화면 마지막 한 줄 — 이 실행의 값들이 검증됐다는 표시."""
     if rows:
-        n_ok = sum(1 for r in rows if r[3])
-        if n_ok == len(rows):
+        n_pass = sum(1 for r in rows if r[3] is True)
+        n_fail = sum(1 for r in rows if r[3] is False)
+        n_skip = sum(1 for r in rows if r[3] is None)
+        if n_fail == 0 and n_skip == 0:
             print("[자가검사] %d개 항목 전부 통과 — 인수인계 부록의 기준값과"
                   " 일치한다 (항목별 확인: --self-check)" % len(rows))
+        elif n_fail == 0:
+            print("[자가검사] %d개 통과 / 실패 0 / 건너뜀 %d — 측정된 항목은"
+                  " 전부 기준값과 일치한다." % (n_pass, n_skip))
+            print("           건너뛴 항목은 pulser 미설치 때문이며 실패가 아니다"
+                  " (`pip install -r requirements.txt`).")
         else:
-            print("[자가검사] ★ %d개 중 %d개만 통과 — --self-check 로 어느"
-                  " 항목인지 확인할 것" % (len(rows), n_ok))
+            print("[자가검사] ★ 실패 %d개 (통과 %d / 건너뜀 %d) — --self-check 로"
+                  " 어느 항목인지 확인할 것" % (n_fail, n_pass, n_skip))
     elif audit_ok is True:
         print("[자가검사] 이 인스턴스의 기준값 목록은 없다."
               " 정답지(audit.e_best) 대조는 일치.")

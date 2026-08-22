@@ -46,6 +46,10 @@ python -X utf8 qsettle_diagnose.py --instance shock_instance.json --self-check
 ```
 인스턴스 하나를 넣으면 사람 개입 없이 여기까지 갑니다.
 
+`pulser` 가 설치되지 않은 환경에서는 격자 관련 한 항목이 `SKIP` 으로 빠지고
+`7개 통과 / 실패 0 / 건너뜀 1` 로 나옵니다. **실패가 아니라 측정 불가입니다** —
+`pip install -r requirements.txt` 를 하면 8개 전부 측정됩니다.
+
 ```
 문제 진단(탐침 1·2·3) → 고전 기준선 비교 → 인코딩 등급 판정
 → 플랫폼 권고 → 실행 설정 생성 → 최종 판정
