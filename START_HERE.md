@@ -142,6 +142,7 @@ IonQ 276건 / Pasqal 정의 불가(p=0) / Quandela 교차점 없음. 근거와 �
 | 파레토 프론티어 · ε-제약 | `qs_pareto.py`, `pareto_check.py` | `results/stage6.json` |
 | 고전 기준선 (어림법·SA·MILP) | `qs_classical.py`, `qs_core.milp_best_settle` | — |
 | 게이지 마스크 검증 | `flipcheck.py`, `flipcheck2.py` | — |
+| **실기 인스턴스의 원장 출처 (94,329행)** | `data_generation/코드/` (4단계 파이프라인) | `DATA_ORIGIN.md`, `data_generation/보고서/작업보고서.md` |
 
 ---
 

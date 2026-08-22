@@ -121,6 +121,9 @@ v3 는 COBYLA → Powell 2단계 각도 최적화를 쓰고, `PLATFORM = "sim:be
 | 각도 은행 | `ionq_shock_s30.json` (시드 30개. 진단 도구는 각도를 새로 최적화하지 않고 이걸 읽는다) |
 | 결과 | `results/` (스테이지 JSON + 그림 9개) · `diagnose_shock.json` · `crossover_result_v2.json` |
 
+원장 데이터가 어떻게 만들어졌는지는 [`DATA_ORIGIN.md`](DATA_ORIGIN.md) 와
+`data_generation/` 폴더에 있다 — 생성 코드 14개, 원천 자료 4종, 작업보고서.
+
 ---
 
 ## 원본 저장소와의 차이
