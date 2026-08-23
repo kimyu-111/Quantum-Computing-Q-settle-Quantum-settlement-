@@ -20,6 +20,18 @@ import os
 import sys
 from collections import defaultdict
 
+def _has_ledger_columns(path):
+    """거래 원장인지 헤더만 보고 판정한다. BOM 과 CP949 를 모두 견딘다."""
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            head = f.readline()
+    except UnicodeDecodeError:
+        with open(path, encoding="cp949") as f:
+            head = f.readline()
+    cols = {c.strip() for c in head.split(",")}
+    return {"Time", "Sender", "Receiver"} <= cols
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
@@ -82,49 +94,12 @@ print("    =>", "구멍 메움 확인" if (_before == 1 and _after == 0)
 # ==================================================================
 # 2. B1/B2/D/E 진단
 # ==================================================================
-print("\n[2] B1/B2/D/E 진단 (실행가능 조합이 1개면 '아무것도 못 함')")
-done = False
-try:
-    import cloud1_pasqal as P
-    fn = getattr(P, "build_stage_problem", None)
-    if fn is None:
-        print("    build_stage_problem 없음")
-    else:
-        sig = inspect.signature(fn)
-        print(f"    build_stage_problem{sig}")
-        stages = getattr(P, "STAGES", None)
-        print(f"    STAGES = {stages}")
-        keys = list(stages) if isinstance(stages, (dict, list, tuple)) \
-            else ["B1", "B2", "D", "E"]
-        for s in keys:
-            got = None
-            for call in (lambda: fn(s), lambda: fn(stage=s), lambda: fn(s, None)):
-                try:
-                    got = call()
-                    break
-                except Exception:
-                    continue
-            if got is None:
-                print(f"    {s}: 호출 실패 (인자 형태 다름)")
-                continue
-            inst = None
-            if isinstance(got, C.Instance):
-                inst = got
-            elif isinstance(got, (tuple, list)):
-                inst = next((g for g in got if isinstance(g, C.Instance)), None)
-            if inst is None:
-                print(f"    {s}: Instance 를 못 찾음 (반환형 {type(got).__name__})")
-                continue
-            r = C.exact_reference(inst, (1.0, 0.0, 0.0))
-            nf = r["n_feasible"]
-            print(f"    {s}: 실행가능 {nf}개 / 최적성사 {sum(r['best_x'])}건 / "
-                  f"e_best {r['e_best']:.3f}  -> "
-                  f"{'★과잉제약(진단 확정)' if nf <= 1 else '선택지 있음'}")
-            done = True
-except Exception as e:
-    print(f"    자동 진단 실패: {type(e).__name__}: {e}")
-if not done:
-    print("    -> 진단 못 함. cloud1_pasqal.py 를 클로드에 올릴 것 (건너뛰고 계속 진행)")
+print("\n[2] B1/B2/D/E 진단 — 현재 이 경로는 동작하지 않는다.")
+print("    cloud1_pasqal.build_stage_problem 은 (Q, const, info, note) 를 돌려주는데")
+print("    이 진단은 qs_core.Instance 를 요구한다. info 에 결제쌍이 없어 Instance 를")
+print("    되만들 수 없다 — 시그니처가 아니라 반환 구조가 어긋난 것이다.")
+print("    파스칼 관련 수치는 score_pair.py 로 검증한다 (START_HERE 4번).")
+print("    건너뛰고 계속 진행한다.")
 
 
 # ==================================================================
@@ -137,6 +112,9 @@ WEIGHTS = (1.0, 0.0, 0.5)      # (금액, 상계불균형, 지연)
 WINDOWS = [("09:00", "12:00"), ("10:00", "13:00"), ("13:00", "16:00")]
 
 csv = CSV or csvs[0]
+if csv and not _has_ledger_columns(csv):
+    sys.exit(f"[중단] {csv} 는 거래 원장이 아니다 (Time/Sender/Receiver 컬럼 없음).\n"
+             f"        CSV 변수에 원장 파일명을 지정할 것 — 예: ledger.csv")
 print(f"\n[3] 장애 인스턴스 탐색 — 원장: {csv}")
 df = D.load_csv(csv)
 print(f"    거래 {len(df):,}건 / 은행 {len(set(df.Sender) | set(df.Receiver))}개")

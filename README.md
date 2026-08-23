@@ -105,11 +105,13 @@ python qrc_smoke.py        # 3사 플랫폼 스모크 테스트
 v3 는 COBYLA → Powell 2단계 각도 최적화를 쓰고, `PLATFORM = "sim:belenos"` 상태에서는
 **크레딧을 쓰지 않는다**. 실기는 `"qpu:belenos"` 로 바꾸면 된다.
 
-> **⚠ 실행 전 확인 — `quandela_v3.py` / 노트북은 지금 그대로는 돌지 않는다.**
+> **실행 전 확인 — `quandela_v3.py` / 노트북은 토큰이 있어야 실기 경로가 돈다.**
 > 둘 다 `from real_instances import REAL_INSTANCES` (스크립트 288행 / 노트북 셀 10)
-> 로 인스턴스를 읽는데, **`real_instances.py` 가 저장소에 없다.** git 이력 전체를
-> 뒤져도 한 번도 커밋된 적이 없다. 이 파일을 같이 넣어야 퀀델라 경로가 재현된다.
-> `step2_quandela_local.py` 는 이 의존이 없어 단독으로 돈다.
+> 로 인스턴스를 읽으며, **`real_instances.py` 는 이 제출본에 포함돼 있다**
+> (12개 인스턴스, `REAL_INSTANCES`). 셀 2가 `PLATFORM = "sim:belenos"` 이면
+> 크레딧 없이 돌고, `"qpu:belenos"` 로 바꾸려면 `QUANDELA_TOKEN` 이 필요하다.
+> `step2_quandela_local.py` 는 이 의존이 없어 토큰 없이 단독으로 돈다.
+> 실기 결과를 토큰 없이 확인하려면 `verify_quandela.py` 를 쓴다.
 
 ### 데이터·결과
 

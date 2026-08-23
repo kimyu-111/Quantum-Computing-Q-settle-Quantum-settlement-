@@ -42,7 +42,7 @@ import 한다"는 뜻이고, 이 숫자가 곧 제출 필수도다.
 
 여기에 **폐포 검사(closure check)** 를 얹었다 — 제출 집합을 정한 뒤, 그 안의 파일이
 부르는 모든 로컬 import 가 집합 안에서 해결되는지 다시 전수 확인했다. 이 검사가
-`quandela_v3.py` 의 `real_instances` 누락을 잡아냈다.
+`quandela_v3.py` 의 `real_instances` 누락을 잡아냈다 (제출본에는 포함돼 있다).
 
 **한계 — 이 방법이 못 보는 것.** (a) 1차 조사는 `.py` 만 훑어서 노트북
 `quandela_v3_full.ipynb` 를 놓쳤다. 지금은 포함돼 있다. (b) import 그래프는 "어느 파일이
@@ -105,7 +105,8 @@ import 한다"는 뜻이고, 이 숫자가 곧 제출 필수도다.
 | `step2_quandela_result.json` | — | 위의 기록된 출력 |
 
 ⚠ 앞의 둘은 `from real_instances import REAL_INSTANCES` (스크립트 288행 / 노트북 셀 10)
-에 의존하는데 **`real_instances.py` 가 저장소에 없고 git 이력에도 없다.** 현재 실행 불가.
+에 의존한다. 이 문서를 쓴 시점에는 `real_instances.py` 가 저장소에 없었으나,
+**제출본에는 포함돼 있다**(12개 인스턴스). 토큰이 있으면 실기 경로가 돈다.
 파일명 오타(`qundela` → `quandela`)도 있다 — 파일 13행의 실행 예시는 이미 `quandela_v3.py`.
 
 ## D. 실험 · 측정 — 본선 근거 숫자를 만든 스크립트

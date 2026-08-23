@@ -38,4 +38,4 @@ submission_v5/
 # 제출 zip — v11(제출 원본)만 추적
 submission_v*.zip
 *.zip.bak
-!submission_v16.zip
+!submission_v17.zip

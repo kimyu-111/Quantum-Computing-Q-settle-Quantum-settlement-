@@ -67,7 +67,7 @@ python -X utf8 qsettle_diagnose.py --instance shock_instance.json --self-check
 ### ④ 파스칼 통제쌍 채점이 재현되는가 — 8/22 실기
 
 ```
-python score_pair.py --in pasqal_20260822_qpu_pair.json --counts-from pasqal_20260822_qpu_fetched.json --emu-ref pasqal_20260822_emu_scored.json --out pasqal_20260822_qpu_scored.json
+python -X utf8 score_pair.py --in pasqal_20260822_qpu_pair.json --counts-from pasqal_20260822_qpu_fetched.json --emu-ref pasqal_20260822_emu_scored.json --out pasqal_20260822_qpu_scored.json
 ```
 
 기대 출력:
@@ -85,7 +85,7 @@ python score_pair.py --in pasqal_20260822_qpu_pair.json --counts-from pasqal_202
 ### ⑤ 퀀델라 실기가 재현되는가 — 광자가 최적해를 지목했는가
 
 ```
-python verify_quandela.py
+python -X utf8 verify_quandela.py
 ```
 
 기대 출력 (**일부 발췌** — 실제로는 `on` 줄과 [1]·[3]·[4] 항목이 더 출력됩니다):
@@ -104,7 +104,7 @@ Recycling 개선 배수 계산 39.749296 보고 40.0  OK
 ### ⑥ 플랫폼별 교차점이 재현되는가
 
 ```
-python crossover_platform.py
+python -X utf8 crossover_platform.py
 ```
 
 IonQ 276건 / Pasqal 정의 불가(p=0) / Quandela 교차점 없음. 근거와 민감도까지 출력합니다.
